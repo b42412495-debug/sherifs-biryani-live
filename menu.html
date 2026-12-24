@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sherif’s Biryani — Full Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --ink: #23180c;
+      --soft: #645646;
+      --amber: #c68b1c;
+      --amber-dark: #ab7512;
+      --pill-bg: #f6efe2;
+      --border: #eae2d3;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 400 15px/1.6 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5vw;
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-pot { width: 32px; height: 32px; object-fit: contain; }
+    .brand-name { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.15rem; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 36px 5vw 80px; }
+    .page-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin: 0 0 6px;
+      line-height: 1.08;
+    }
+    .page-sub { color: var(--soft); margin: 0 0 24px; font-size: 14.5px; }
+
+    .controls { display: grid; gap: 12px; margin-bottom: 28px; }
+    .search-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+      color: var(--ink);
+    }
+    .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--soft);
+      font: 500 13px "Inter", sans-serif;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cat-section { margin-bottom: 34px; }
+    .cat-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.5rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .items-grid {
+      display: flex;
+      flex-direction: column;
+      max-width: 760px;
+    }
+    .item-card {
+      padding: 13px 2px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .item-card:last-child { border-bottom: none; }
+    .item-name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+    .item-desc { font-size: 13px; color: var(--soft); }
+    .item-price { font-weight: 700; font-size: 15px; color: var(--amber-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .dinein-note {
+      margin-top: 24px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      color: var(--soft);
+      font-size: 14px;
+    }
+    .dinein-note strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="pot-cutout.webp" alt="" class="brand-pot" />
+        <span class="brand-name">Sherif’s Biryani</span>
+      </a>
+      <a href="index.html" class="btn-outline">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Our Complete Menu</h1>
+    <p class="page-sub">Slow-cooked claypot biryanis, breads, gravies, shawarma, shakes &amp; café favorites.</p>
+
+    <div class="controls">
+      <input type="search" id="menu-search" class="search-input" placeholder="Search biryani, shawarma, shakes, pizza..." />
+      <div class="cat-bar" id="cat-bar"></div>
+    </div>
+
+    <div id="menu-sections"></div>
+
+    <div class="dinein-note">
+      <strong>Dine-In Table Ordering:</strong> Visit <strong>Sherif’s Biryani</strong> (No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli) and scan the QR code on your table to place an order directly to our kitchen.
+    </div>
+  </main>
+
+  <script>
+    const STATIC_MENU = [
+      {category:"Biryani's",name:"Biryani Rice",desc:"Fragrant saffron basmati dum rice",price:80},
+      {category:"Biryani's",name:"Chicken Biryani",desc:"Authentic slow-cooked dum chicken biryani",price:129},
+      {category:"Biryani's",name:"Mutton Biryani",desc:"Tender mutton layered with saffron rice",price:280},
+      {category:"Biryani's",name:"Chicken Biryani Family Pack",desc:"Serves 4 + Unlimited Rice",price:530},
+      {category:"Biryani's",name:"Mutton Biryani Family Pack",desc:"Serves 4 + Unlimited Rice",price:1150},
+      {category:"Indian Breads",name:"Rumali Roti",desc:"Soft thin hand-tossed rumali roti",price:20},
+      {category:"Indian Breads",name:"Kerala Paratha",desc:"Flaky layered Malabar paratha",price:30},
+      {category:"Gravies",name:"Butter Chicken",desc:"Rich creamy tomato butter gravy",price:180},
+      {category:"Gravies",name:"Hyderabadi Chicken",desc:"Spicy Hyderabadi style chicken gravy",price:180},
+      {category:"Shawarma",name:"Classic Shawarma",desc:"Juicy grilled chicken roll with garlic mayo",price:100},
+      {category:"Shawarma",name:"Special Shawarma (Peri Peri / Tandoori)",desc:"Peri Peri or Tandoori spiced shawarma",price:120},
+      {category:"Coffee & Tea",name:"Espresso",desc:"Strong single-shot espresso",price:70},
+      {category:"Coffee & Tea",name:"Cappuccino",desc:"Rich espresso with steamed milk foam",price:109},
+      {category:"Coffee & Tea",name:"Filter Coffee",desc:"Traditional South Indian filter coffee",price:30},
+      {category:"Coffee & Tea",name:"Hot Chocolate",desc:"Warm velvety cocoa",price:80},
+      {category:"Coffee & Tea",name:"Cold Coffee Classic",desc:"Chilled blended iced coffee",price:90},
+      {category:"Coffee & Tea",name:"Masala Chai",desc:"Spiced Indian milk tea",price:20},
+      {category:"Coffee & Tea",name:"Green Tea / Lemon Tea",desc:"Refreshing brewed green or lemon tea",price:30},
+      {category:"Coffee & Tea",name:"Hot Mocha",desc:"Chocolate-infused hot coffee",price:30},
+      {category:"Shakes",name:"Cold Coffee Shake",desc:"Creamy cold coffee shake",price:60},
+      {category:"Shakes",name:"Chocolate Shake",desc:"Thick chocolate milkshake",price:70},
+      {category:"Shakes",name:"Oreo Shake",desc:"Crushed Oreo cookies & cream shake",price:70},
+      {category:"Shakes",name:"Peanut Butter Shake",desc:"Rich creamy peanut butter shake",price:70},
+      {category:"Shakes",name:"Butterscotch Shake",desc:"Sweet caramelized butterscotch shake",price:70},
+      {category:"Shakes",name:"Strawberry Shake",desc:"Fresh strawberry milkshake",price:60},
+      {category:"Shakes",name:"Banana Shake",desc:"Fresh blended banana shake",price:65},
+      {category:"Shakes",name:"Kit Kat Shake",desc:"Crunchy Kit Kat chocolate shake",price:70},
+      {category:"Mocktails & Juices",name:"Virgin Mojito",desc:"Mint, lime & sparkling fizz",price:89},
+      {category:"Mocktails & Juices",name:"Blue Lagoon",desc:"Chilled citrus blue curacao cooler",price:89},
+      {category:"Mocktails & Juices",name:"Strawberry Cooler",desc:"Refreshing strawberry fizz",price:89},
+      {category:"Mocktails & Juices",name:"Green Apple Fizz",desc:"Crisp green apple sparkler",price:89},
+      {category:"Mocktails & Juices",name:"Mint Cooler",desc:"Garden mint & lemon refresher",price:89},
+      {category:"Mocktails & Juices",name:"Watermelon Cooler",desc:"Chilled watermelon refresher",price:89},
+      {category:"Mocktails & Juices",name:"Cranberry",desc:"Chilled cranberry cooler",price:89},
+      {category:"Mocktails & Juices",name:"Lemon Soda",desc:"Fresh lime sparkling soda",price:50},
+      {category:"Mocktails & Juices",name:"Mousambi Juice",desc:"Fresh sweet lime juice",price:50},
+      {category:"Sandwiches & Wraps",name:"Classic Veg Sandwich",desc:"Fresh veggies & herb spread",price:70},
+      {category:"Sandwiches & Wraps",name:"Bombay Grilled Sandwich",desc:"Crispy spiced Bombay-style toastie",price:80},
+      {category:"Sandwiches & Wraps",name:"Paneer Tikka Sandwich",desc:"Grilled smoky paneer tikka filling",price:90},
+      {category:"Sandwiches & Wraps",name:"Club Sandwich",desc:"Triple-layered toasted club sandwich",price:90},
+      {category:"Sandwiches & Wraps",name:"Corn and Cheese Sandwich",desc:"Sweet corn & melted cheese",price:70},
+      {category:"Sandwiches & Wraps",name:"Chicken Tikka Roll",desc:"Spiced chicken tikka wrapped warm",price:80},
+      {category:"Sandwiches & Wraps",name:"Chicken Wrap",desc:"Grilled chicken & crisp veggies wrap",price:80},
+      {category:"Sandwiches & Wraps",name:"Egg Mayo Sandwich",desc:"Creamy egg salad sandwich",price:60},
+      {category:"Snacks",name:"Peri Peri Fries",desc:"Crispy fries tossed in peri peri spice",price:69},
+      {category:"Snacks",name:"Fries",desc:"Classic golden salted french fries",price:59},
+      {category:"Snacks",name:"Loaded Fries",desc:"Cheese & sauce loaded fries",price:90},
+      {category:"Snacks",name:"Loaded Nachos",desc:"Crispy nachos with cheese & salsa",price:90},
+      {category:"Snacks",name:"Chicken Popcorn",desc:"Bite-sized crispy chicken popcorn",price:110},
+      {category:"Snacks",name:"Loaded Chicken Popcorn",desc:"Saucy cheese-loaded chicken popcorn",price:130},
+      {category:"Snacks",name:"Veg Spring Roll",desc:"Crispy golden vegetable spring rolls",price:60},
+      {category:"Snacks",name:"Nuggets",desc:"Crispy golden nuggets",price:60},
+      {category:"Pizza & Burgers",name:"Margherita Pizza",desc:"Classic mozzarella & tomato basil",price:110},
+      {category:"Pizza & Burgers",name:"Farmhouse Pizza",desc:"Loaded fresh farm veggies & cheese",price:139},
+      {category:"Pizza & Burgers",name:"Chicken Tikka Pizza",desc:"Smoky chicken tikka & mozzarella",price:179},
+      {category:"Pizza & Burgers",name:"Veggie Deluxe Pizza",desc:"Assorted bell peppers, olives & corn",price:139},
+      {category:"Pizza & Burgers",name:"Classic Burger",desc:"Crispy patty, lettuce & house sauce",price:109},
+      {category:"Pizza & Burgers",name:"Cheese Burger",desc:"Melted cheddar burger",price:119},
+      {category:"Pizza & Burgers",name:"Zinger Burger",desc:"Crunchy spiced zinger fillet burger",price:139},
+      {category:"Desserts",name:"Brownie with Ice Cream",desc:"Warm chocolate brownie with vanilla scoop",price:109},
+      {category:"Desserts",name:"Chocolate Lava Cake",desc:"Warm molten chocolate center cake",price:129},
+      {category:"Desserts",name:"Vanilla Ice Cream",desc:"Creamy classic vanilla scoop",price:70},
+      {category:"Desserts",name:"Chocolate Ice Cream",desc:"Rich Belgian chocolate scoop",price:70},
+      {category:"Desserts",name:"Strawberry Delight",desc:"Sweet strawberry dessert cup",price:110},
+      {category:"Pasta",name:"White Sauce Pasta",desc:"Creamy garlic parmesan penne",price:109},
+      {category:"Pasta",name:"Red Sauce Pasta",desc:"Tangy herb tomato basil pasta",price:109},
+      {category:"Pasta",name:"Alfredo Pasta",desc:"Rich buttery Alfredo cream pasta",price:159},
+      {category:"Pasta",name:"Pesto Pasta",desc:"Fresh basil pesto & pine-nut style pasta",price:129},
+      {category:"Pasta",name:"Spicy Arrabbiata Pasta",desc:"Fiery chili-garlic tomato pasta",price:159}
+    ];
+
+    let menuItems = STATIC_MENU;
+    let selectedCategory = "All";
+    let searchQuery = "";
+
+    function renderCategories() {
+      const bar = document.getElementById("cat-bar");
+      const cats = ["All", ...new Set(menuItems.map((m) => m.category || m.tag))];
+      bar.innerHTML = "";
+      cats.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cat-pill" + (cat === selectedCategory ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderCategories();
+          renderSections();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    function renderSections() {
+      const container = document.getElementById("menu-sections");
+      container.innerHTML = "";
+
+      const filtered = menuItems.filter((item) => {
+        const cat = item.category || item.tag;
+        const catOk = selectedCategory === "All" || cat === selectedCategory;
+        const textOk = !searchQuery || item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
+        return catOk && textOk;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<p style="color:#645646;">No matching items found.</p>';
+        return;
+      }
+
+      const groups = new Map();
+      filtered.forEach((item) => {
+        const cat = item.category || item.tag;
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push(item);
+      });
+
+      groups.forEach((items, cat) => {
+        const sec = document.createElement("section");
+        sec.className = "cat-section";
+        sec.innerHTML = `<h2 class="cat-heading">${cat}</h2>`;
+        const grid = document.createElement("div");
+        grid.className = "items-grid";
+        items.forEach((it) => {
+          const isOos = it.inStock === false;
+          const card = document.createElement("div");
+          card.className = "item-card";
+          if (isOos) card.style.opacity = "0.58";
+          const info = document.createElement("div");
+          const nm = document.createElement("div");
+          nm.className = "item-name";
+          nm.textContent = it.name;
+          if (isOos) {
+            const oos = document.createElement("span");
+            oos.textContent = "Out of Stock";
+            oos.style.cssText = "margin-left:8px;font-size:11px;font-weight:700;color:#b91c1c;background:#fee2e2;padding:2px 7px;border-radius:999px;";
+            nm.appendChild(oos);
+          }
+          const ds = document.createElement("div");
+          ds.className = "item-desc";
+          ds.textContent = it.desc || "";
+          info.appendChild(nm);
+          info.appendChild(ds);
+          const pr = document.createElement("div");
+          pr.className = "item-price";
+          pr.textContent = "\u20B9" + it.price;
+          card.appendChild(info);
+          card.appendChild(pr);
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+    }
+
+    document.getElementById("menu-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderSections();
+    });
+
+    renderCategories();
+    renderSections();
+
+    function syncMenuPage() {
+      fetch("/api/menu")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.menu)) {
+            menuItems = data.menu;
+            renderCategories();
+            renderSections();
+          }
+        })
+        .catch(() => {});
+    }
+    syncMenuPage();
+    window.addEventListener("focus", syncMenuPage);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncMenuPage(); });
+    setInterval(syncMenuPage, 5000);
+  </script>
+</body>
+</html>

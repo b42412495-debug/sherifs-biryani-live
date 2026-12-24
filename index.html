@@ -1,0 +1,695 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sherif’s Biryani — Slow-Cooked Claypot Dum Biryani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #23180c;
+  --soft: #645646;
+  --amber: #c68b1c;
+  --amber-dark: #ab7512;
+  --pill-bg: #f6efe2;
+  --border: #eae2d3;
+  --line: rgba(35, 24, 12, 0.1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  font: 400 15px/1.6 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 5vw;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-pot { width: 34px; height: 34px; object-fit: contain; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.15rem; }
+.brand-sub { font-size: 11px; color: var(--soft); font-weight: 500; }
+
+.main-nav { display: flex; align-items: center; gap: 26px; }
+.main-nav a {
+  text-decoration: none;
+  color: var(--soft);
+  font-weight: 500;
+  font-size: 14px;
+  transition: color 0.15s ease;
+}
+.main-nav a:hover { color: var(--ink); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+.hours-pill {
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--soft);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: var(--amber);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-amber:hover { background: var(--amber-dark); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+/* Sections */
+.container { max-width: 1200px; margin: 0 auto; }
+section { padding: 68px 5vw; }
+
+/* Hero */
+.hero-sec { padding-top: 46px; padding-bottom: 54px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  align-items: center;
+  gap: 44px;
+}
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--soft);
+  margin-bottom: 18px;
+}
+.rating-star { color: var(--amber); }
+.hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 5.2vw, 4.3rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.hero-tagline {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  color: #463829;
+  margin: 0 0 14px;
+}
+.hero-desc {
+  color: var(--soft);
+  margin: 0 0 24px;
+  max-width: 44ch;
+  font-size: 15px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-actions .btn-amber { padding: 11px 22px; font-size: 14px; }
+.hero-foot-meta {
+  margin-top: 24px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.hero-photo-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 44px rgba(35, 24, 12, 0.12);
+}
+.hero-photo { width: 100%; height: auto; display: block; object-fit: cover; }
+
+/* Our Signatures Strip */
+.signatures-sec {
+  padding-top: 20px;
+  padding-bottom: 64px;
+}
+.section-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+.sig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.sig-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sig-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(35, 24, 12, 0.07); }
+.sig-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.sig-info { flex: 1; min-width: 0; }
+.sig-title { font-weight: 600; font-size: 14.5px; margin-bottom: 2px; }
+.sig-desc { font-size: 12.5px; color: var(--soft); margin-bottom: 4px; }
+.sig-price { font-weight: 700; font-size: 13.5px; color: var(--amber-dark); font-variant-numeric: tabular-nums; }
+
+/* Story & Menu & Visit */
+.band-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sec-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+.pillars { display: grid; gap: 12px; }
+.pillar {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px 18px;
+}
+.pillar strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.pillar span { font-size: 13.5px; color: var(--soft); }
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 22px;
+  max-width: 720px;
+}
+.menu-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.menu-list b { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; }
+.menu-list small { display: block; color: var(--soft); font-size: 13px; }
+.menu-list .p { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.home-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.home-cat-btn { background: #fff; color: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: 600 13px/1 inherit; cursor: pointer; transition: all 0.15s ease; }
+.home-cat-btn:hover { border-color: var(--ink); color: var(--ink); }
+.home-cat-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.map-link {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px rgba(35, 24, 12, 0.08);
+}
+.map-img { width: 100%; height: 270px; object-fit: cover; object-position: center 34%; display: block; }
+.ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.ig-link:hover { border-color: var(--ink); }
+.ig-link svg { width: 18px; height: 18px; }
+
+footer {
+  background: #23180c;
+  color: #e7dcc8;
+  padding: 24px 5vw;
+  font-size: 13px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+footer a { color: #f2b200; text-decoration: none; }
+
+/* Entry Animation Overlay (Terraced Field -> Spices -> Yellow DUM -> Pot Reveal) */
+#intro-overlay{position:fixed;inset:0;z-index:999;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:background .85s ease,opacity .75s ease,visibility .75s ease}
+#intro-overlay.phase-yellow{background:radial-gradient(circle at 50% 45%,#fffbe0 0%,#ffe36b 52%,#f2b200 100%)}
+#intro-overlay.phase-reveal{background:linear-gradient(165deg,#ffffff 0%,#fffbe0 48%,#ffe36b 100%)}
+#intro-overlay.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:5vw;z-index:12;background:rgba(255,255,255,.88);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:.38rem 1rem;font:500 .88rem Inter,sans-serif;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.intro-skip:hover{transform:scale(1.05);background:#f2b200}
+.intro-taste{position:absolute;left:7vw;top:16vh;z-index:2;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(3.2rem,9vw,6.4rem);line-height:.92;color:#b83816;letter-spacing:.01em;opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .75s cubic-bezier(.22,1,.36,1);pointer-events:none}
+#intro-overlay.phase-field .intro-taste{opacity:1;transform:translateY(0)}
+#intro-overlay.phase-grid .intro-taste,#intro-overlay.phase-drop .intro-taste,#intro-overlay.phase-reveal .intro-taste{opacity:0;transform:translateY(-28px)}
+.intro-field-wrap{position:absolute;left:0;right:0;bottom:0;height:66vh;z-index:3;pointer-events:none;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.intro-field-img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block;mix-blend-mode:multiply}
+#intro-overlay.phase-field .intro-field-wrap{opacity:1;transform:translateY(0)}
+#intro-overlay.phase-grid .intro-field-wrap,#intro-overlay.phase-drop .intro-field-wrap,#intro-overlay.phase-reveal .intro-field-wrap{opacity:0;transform:translateY(110px)}
+.intro-kicker{position:relative;z-index:5;font:500 .9rem Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:1.2rem;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+#intro-overlay.phase-grid .intro-kicker{opacity:1;transform:translateY(0)}
+#intro-overlay.phase-drop .intro-kicker,#intro-overlay.phase-reveal .intro-kicker{opacity:0;transform:translateY(-12px)}
+.intro-grid{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(90px,136px));gap:26px 38px;justify-items:center;align-items:center}
+.ing{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(140px) scale(.65);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+#intro-overlay.phase-field .ing{opacity:1}
+#intro-overlay.phase-field .ing:nth-child(1){transform:translate(-30px,145px) scale(.94)}
+#intro-overlay.phase-field .ing:nth-child(2){transform:translate(-105px,90px) scale(.92)}
+#intro-overlay.phase-field .ing:nth-child(3){transform:translate(105px,115px) scale(.94)}
+#intro-overlay.phase-field .ing:nth-child(4){transform:translate(75px,25px) scale(.94)}
+#intro-overlay.phase-field .ing:nth-child(5){transform:translate(-85px,50px) scale(.9)}
+#intro-overlay.phase-field .ing:nth-child(6){transform:translate(50px,-5px) scale(.92)}
+#intro-overlay.phase-field .ing span{opacity:0}
+#intro-overlay.phase-grid .ing{opacity:1;transform:translateY(0) scale(1)}
+#intro-overlay.phase-grid .ing span{opacity:1;transition:opacity .4s ease .25s}
+.spice-cutout{width:108px;height:108px;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.32))}
+.ing span{font:500 .84rem Inter,sans-serif;letter-spacing:.06em;color:var(--ink)}
+#intro-overlay.phase-drop .ing:nth-child(1){transform:translate(135px,240px) scale(.28) rotate(22deg);opacity:0;transition-delay:0s}
+#intro-overlay.phase-drop .ing:nth-child(2){transform:translate(0px,245px) scale(.28) rotate(-14deg);opacity:0;transition-delay:.06s}
+#intro-overlay.phase-drop .ing:nth-child(3){transform:translate(-135px,240px) scale(.28) rotate(-25deg);opacity:0;transition-delay:.12s}
+#intro-overlay.phase-drop .ing:nth-child(4){transform:translate(135px,110px) scale(.28) rotate(18deg);opacity:0;transition-delay:.16s}
+#intro-overlay.phase-drop .ing:nth-child(5){transform:translate(0px,115px) scale(.28) rotate(12deg);opacity:0;transition-delay:.2s}
+#intro-overlay.phase-drop .ing:nth-child(6){transform:translate(-135px,110px) scale(.28) rotate(-20deg);opacity:0;transition-delay:.24s}
+.intro-dum{position:absolute;z-index:2;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(4.8rem,17vw,12rem);line-height:1;letter-spacing:.08em;color:rgba(43,28,6,.14);opacity:0;transform:scale(.82);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1);pointer-events:none;user-select:none}
+#intro-overlay.phase-yellow .intro-dum{opacity:1;transform:scale(1)}
+#intro-overlay.phase-reveal .intro-dum{opacity:0;transform:scale(1.12)}
+.intro-pot-wrap{position:absolute;bottom:-40px;left:50%;transform:translate(-50%,130px) scale(.86);z-index:3;display:flex;flex-direction:column;align-items:center;opacity:0;transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .65s ease}
+#intro-overlay.phase-yellow .intro-pot-wrap{opacity:1;transform:translate(-50%,10px) scale(.92)}
+#intro-overlay.phase-reveal .intro-pot-wrap{opacity:1;transform:translate(-50%,-15vh) scale(1.06)}
+.intro-pot-img{width:min(320px,68vw);height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(43,28,6,.24))}
+.intro-steam{position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:150px;height:70px;background:radial-gradient(ellipse at center,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 70%);filter:blur(8px);opacity:0;transition:opacity .6s ease}
+#intro-overlay.phase-reveal .intro-steam{opacity:.95;animation:introSteamRise 1.4s ease-out infinite}
+.intro-brand-pop{position:relative;z-index:5;margin-top:12px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(2rem,5vw,3.1rem);color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+#intro-overlay.phase-reveal .intro-brand-pop{opacity:1;transform:translateY(0)}
+@keyframes introSteamRise{0%{transform:translate(-50%,12px) scale(.88);opacity:.3}60%{opacity:.9}100%{transform:translate(-50%,-24px) scale(1.18);opacity:0}}
+
+@media (max-width: 900px) {
+  .hours-pill { display: none; }
+  .hero-grid, .story-grid, .visit-grid, .sig-grid { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+}
+@media (max-width: 600px) {
+  .intro-grid { grid-template-columns: repeat(2, minmax(90px, 130px)); gap: 18px 22px; }
+  .spice-cutout { width: 84px; height: 84px; }
+}
+</style>
+</head>
+<body>
+<!-- 4-Act Entry Animation Overlay -->
+<div id="intro-overlay" aria-hidden="true">
+  <button type="button" class="intro-skip" id="intro-skip">Skip Intro</button>
+  <div class="intro-taste">TASTE<br />BIRYANI</div>
+  <div class="intro-field-wrap">
+    <img src="rice-field.jpg" alt="" class="intro-field-img" />
+  </div>
+  <div class="intro-kicker">Aged Basmati &middot; Whole Spices &middot; Clay Dum</div>
+  <div class="intro-grid">
+    <div class="ing"><canvas class="spice-cutout" data-src="basmati.jpg"></canvas><span>Basmati</span></div>
+    <div class="ing"><canvas class="spice-cutout" data-src="garlic.jpg"></canvas><span>Garlic</span></div>
+    <div class="ing"><canvas class="spice-cutout" data-src="chilies.jpg"></canvas><span>Chilies</span></div>
+    <div class="ing"><canvas class="spice-cutout" data-src="cinnamon.jpg"></canvas><span>Cinnamon</span></div>
+    <div class="ing"><canvas class="spice-cutout" data-src="saffron.jpg"></canvas><span>Saffron</span></div>
+    <div class="ing"><canvas class="spice-cutout" data-src="cardamom.jpg"></canvas><span>Cardamom</span></div>
+  </div>
+  <div class="intro-dum">DUM</div>
+  <div class="intro-pot-wrap">
+    <div class="intro-steam"></div>
+    <img src="pot-cutout.webp" alt="" class="intro-pot-img" />
+    <div class="intro-brand-pop">Sherif’s Biryani</div>
+  </div>
+</div>
+
+<!-- Sticky Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home">
+      <img src="pot-cutout.webp" alt="" class="brand-pot" />
+      <span class="brand-text">
+        <span class="brand-name">Sherif’s Biryani</span>
+        <span class="brand-sub">Harohalli, Bengaluru</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#story">Story</a>
+      <a href="menu.html">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="hours-pill">Open: 11:00 AM – 11:00 PM</span>
+      <a href="menu.html" class="btn-amber">See Menu &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Editorial Hero -->
+  <section id="home" class="hero-sec">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="hero-title">Sherif’s Biryani</h1>
+        <p class="hero-tagline">The Art of Slow-Cooked Claypot Dum Biryani</p>
+        <p class="hero-desc">Slow-cooked on dum in clay. Sealed, simmered and served steaming.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn-amber">See the menu &rarr;</a>
+          <a href="#visit" class="btn-outline">Visit Restaurant</a>
+        </div>
+        <div class="hero-foot-meta">Authentic Dum Biryani &middot; Handcrafted Clay Pots &middot; Dine-in &amp; Takeaway</div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <img src="hero-biryani.jpg" alt="Steaming claypot Chicken Dum Biryani with raita and mirchi ka salan" class="hero-photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Signatures Strip -->
+  <section class="signatures-sec">
+    <div class="container">
+      <div class="section-kicker">Our Signatures</div>
+      <div class="sig-grid">
+        <a href="menu.html" class="sig-card" data-menu-id="chicken-biryani">
+          <img src="hero-biryani.jpg" alt="Chicken Biryani" class="sig-thumb" />
+          <div class="sig-info">
+            <div class="sig-title">Signature Chicken Biryani</div>
+            <div class="sig-desc">Saffron basmati &amp; dum-cooked chicken</div>
+            <div class="sig-price">&#8377;129</div>
+          </div>
+        </a>
+        <a href="menu.html" class="sig-card" data-menu-id="mutton-biryani">
+          <img src="pot-cutout.webp" alt="Mutton Biryani" class="sig-thumb" style="background:#f6efe2;padding:4px;" />
+          <div class="sig-info">
+            <div class="sig-title">Slow-Cooked Mutton Biryani</div>
+            <div class="sig-desc">Tender cuts layered with whole spices</div>
+            <div class="sig-price">&#8377;280</div>
+          </div>
+        </a>
+        <a href="menu.html" class="sig-card" data-menu-id="chicken-family-pack">
+          <img src="hero-biryani.jpg" alt="Chicken Biryani Family Pack" class="sig-thumb" />
+          <div class="sig-info">
+            <div class="sig-title">Chicken Family Pack</div>
+            <div class="sig-desc">Serves 4 + Unlimited Rice</div>
+            <div class="sig-price">&#8377;530</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section id="story" class="band-white">
+    <div class="container story-grid">
+      <div>
+        <h2 class="sec-heading">Cooked in clay</h2>
+        <p style="color:var(--soft);">Every pot is layered by hand: marinated meat at the bottom, long-grain rice, saffron and fried onions on top, then sealed so the steam stays in.</p>
+        <p style="color:var(--soft);">The clay holds a gentle heat, so the masala and the rice cook into one. Open the lid at the table and the aroma does the talking.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><strong>Hand-Layered Dum</strong><span>Marinated cuts, saffron milk, and crispy birista sealed under dough.</span></div>
+        <div class="pillar"><strong>24-Month Aged Basmati</strong><span>Fluffy, long-grain rice that stays separate and fragrant in every bite.</span></div>
+        <div class="pillar"><strong>Freshly Ground Spices</strong><span>Whole green cardamom, star anise, cloves, and Kashmiri saffron.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="sec-heading">Our menu</h2>
+      <div class="home-cats" id="home-menu-cats"></div>
+      <ul class="menu-list" id="home-menu-list">
+        <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div><span class="p">&#8377;80</span></li>
+        <li><div><b>Chicken Biryani</b><small>Authentic slow-cooked dum chicken biryani</small></div><span class="p">&#8377;129</span></li>
+        <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div><span class="p">&#8377;280</span></li>
+        <li><div><b>Chicken Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;530</span></li>
+        <li><div><b>Mutton Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;1150</span></li>
+      </ul>
+      <p style="color:var(--soft);font-size:13.5px;margin-bottom:16px;">Plus Indian Breads, Gravies, Shawarma, Coffee, Shakes, Mocktails, Snacks, Pizza, Pasta &amp; Desserts. Scan your table QR inside the restaurant to order.</p>
+      <a href="menu.html" class="btn-amber" style="padding:11px 22px;font-size:14px;">See Full Menu &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Visit Section -->
+  <section id="visit" class="band-white">
+    <div class="container visit-grid">
+      <div>
+        <h2 class="sec-heading">Come hungry</h2>
+        <p style="font-size:17px;font-weight:600;margin:0 0 8px;">Phone: +91 80732 34577</p>
+        <p style="color:var(--soft);margin:0 0 14px;">No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli, Karnataka 562112. Open daily, 11 am to 11 pm.</p>
+        <a class="ig-link" href="https://www.instagram.com/shariffs.biryani?gwpx=MXR0eDJxd3YwYnJtcg==" target="_blank" rel="noopener noreferrer" aria-label="Follow Shariff's Biryani on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@shariffs.biryani</span>
+        </a>
+      </div>
+      <div>
+        <a class="map-link" href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer" aria-label="Open Sherif’s Biryani in Google Maps">
+          <img src="map.jpg" alt="Sherif’s Biryani location map — click to open Google Maps" class="map-img" />
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>&copy; 2026 Sherif’s Biryani &middot; Harohalli, Karnataka</span>
+    <a href="menu.html">Full Menu</a>
+  </div>
+</footer>
+
+<script>
+/* 4-Act Entry Animation Controller & Transparent Spice Cutouts */
+(function(){
+  document.querySelectorAll('.spice-cutout').forEach(function(cv){
+    var img=new Image();
+    img.onload=function(){
+      var S=220;cv.width=S;cv.height=S;
+      var ctx=cv.getContext('2d');
+      ctx.drawImage(img,0,0,S,S);
+      var id=ctx.getImageData(0,0,S,S),d=id.data,vis=new Uint8Array(S*S),q=new Int32Array(S*S),h=0,t=0;
+      function isBg(i){var p=i*4,r=d[p],g=d[p+1],b=d[p+2],mn=Math.min(r,g,b),mx=Math.max(r,g,b);return mn>218&&mx-mn<26}
+      for(var x=0;x<S;x++){var top=x,bot=(S-1)*S+x;if(!vis[top]&&isBg(top)){vis[top]=1;q[t++]=top}if(!vis[bot]&&isBg(bot)){vis[bot]=1;q[t++]=bot}}
+      for(var y=0;y<S;y++){var l=y*S,r=y*S+(S-1);if(!vis[l]&&isBg(l)){vis[l]=1;q[t++]=l}if(!vis[r]&&isBg(r)){vis[r]=1;q[t++]=r}}
+      while(h<t){
+        var idx=q[h++];d[idx*4+3]=0;
+        var px=idx%S,py=(idx/S)|0;
+        if(px>0){var n=idx-1;if(!vis[n]&&isBg(n)){vis[n]=1;q[t++]=n}}
+        if(px<S-1){var n=idx+1;if(!vis[n]&&isBg(n)){vis[n]=1;q[t++]=n}}
+        if(py>0){var n=idx-S;if(!vis[n]&&isBg(n)){vis[n]=1;q[t++]=n}}
+        if(py<S-1){var n=idx+S;if(!vis[n]&&isBg(n)){vis[n]=1;q[t++]=n}}
+      }
+      ctx.putImageData(id,0,0);
+    };
+    img.src=cv.dataset.src;
+  });
+  var ov=document.getElementById('intro-overlay');
+  var skip=document.getElementById('intro-skip');
+  if(!ov)return;
+  var timers=[];
+  function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+  function endIntro(){
+    clearTimers();
+    ov.classList.add('is-done');
+    document.body.style.overflow='';
+  }
+  function playIntro(){
+    clearTimers();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){endIntro();return}
+    ov.className='';
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){ov.classList.add('phase-field')});
+    timers.push(setTimeout(function(){ov.classList.remove('phase-field');ov.classList.add('phase-grid')},1450));
+    timers.push(setTimeout(function(){ov.classList.add('phase-yellow')},2550));
+    timers.push(setTimeout(function(){ov.classList.add('phase-drop')},2750));
+    timers.push(setTimeout(function(){ov.classList.add('phase-reveal')},3750));
+    timers.push(setTimeout(endIntro,5200));
+  }
+  if(skip)skip.addEventListener('click',endIntro);
+  playIntro();
+})();
+</script>
+<script>
+/* Live menu sync on homepage from /api/menu */
+(function () {
+  var BASE_CAT = "Biryani's";
+  var activeCat = "__highlights__";
+  var liveMenu = [];
+  var DEFAULT_CATS = new Set(["Biryani's","Indian Breads","Gravies","Shawarma","Coffee & Tea","Shakes","Mocktails & Juices","Sandwiches & Wraps","Snacks","Pizza & Burgers","Desserts","Pasta"]);
+  var DEFAULT_SIG_IDS = new Set(["biryani-rice","chicken-biryani","mutton-biryani","chicken-family-pack","mutton-family-pack"]);
+
+  function renderHomeMenu() {
+    var catsBar = document.getElementById("home-menu-cats");
+    var listEl = document.getElementById("home-menu-list");
+    if (!catsBar || !listEl) return;
+
+    // Update signature cards
+    var byId = new Map(liveMenu.map(function (m) { return [m.id, m]; }));
+    document.querySelectorAll(".sig-card[data-menu-id]").forEach(function (card) {
+      var item = byId.get(card.dataset.menuId);
+      if (!item) { card.style.display = "none"; return; }
+      card.style.display = "";
+      var t = card.querySelector(".sig-title"), d = card.querySelector(".sig-desc"), p = card.querySelector(".sig-price");
+      if (t) t.textContent = item.name;
+      if (d) d.textContent = item.desc || "";
+      if (p) p.textContent = "\u20B9" + item.price;
+    });
+
+    var cats = [...new Set(liveMenu.map(function (m) { return m.category || m.tag; }).filter(Boolean))];
+    if (activeCat !== "__highlights__" && !cats.includes(activeCat)) activeCat = "__highlights__";
+
+    catsBar.innerHTML = "";
+    [["__highlights__", "Featured"], ...cats.map(function (c) { return [c, c]; })].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "home-cat-btn" + (pair[0] === activeCat ? " active" : "");
+      btn.textContent = pair[1];
+      btn.addEventListener("click", function () {
+        activeCat = pair[0];
+        renderHomeMenu();
+      });
+      catsBar.appendChild(btn);
+    });
+
+    var items = activeCat === "__highlights__"
+      ? liveMenu.filter(function (m) { return m.category === BASE_CAT || !DEFAULT_CATS.has(m.category) || !DEFAULT_SIG_IDS.has(m.id) && m.category === BASE_CAT; })
+      : liveMenu.filter(function (m) { return (m.category || m.tag) === activeCat; });
+
+    // Also include any newly added non-standard items under Featured even if placed in an existing category
+    if (activeCat === "__highlights__") {
+      var known = new Set(items.map(function (m) { return m.id; }));
+      var BUILTIN_COUNT_MARKERS = new Set(["biryani-rice","chicken-biryani","mutton-biryani","chicken-family-pack","mutton-family-pack","rumali-roti","kerala-paratha","butter-chicken","hyderabadi-chicken","classic-shawarma","special-shawarma","espresso","cappuccino","filter-coffee","hot-chocolate","cold-coffee-classic","masala-chai","green-lemon-tea","hot-mocha","cold-coffee-shake","chocolate-shake","oreo-shake","peanut-butter-shake","butterscotch-shake","strawberry-shake","banana-shake","kitkat-shake","virgin-mojito","blue-lagoon","strawberry-cooler","green-apple-fizz","mint-cooler","watermelon-cooler","cranberry","lemon-soda","mousambi","classic-veg-sandwich","bombay-grilled-sandwich","paneer-tikka-sandwich","club-sandwich","corn-cheese-sandwich","chicken-tikka-roll","chicken-wrap","egg-mayo-sandwich","peri-peri-fries","fries","loaded-fries","loaded-nachos","chicken-popcorn","loaded-chicken-popcorn","veg-spring-roll","nuggets","margherita-pizza","farmhouse-pizza","chicken-tikka-pizza","veggie-deluxe-pizza","classic-burger","cheese-burger","zinger-burger","brownie-ice-cream","chocolate-lava-cake","vanilla-ice-cream","chocolate-ice-cream","strawberry-delight","white-sauce-pasta","red-sauce-pasta","alfredo-pasta","pesto-pasta","spicy-arrabbiata-pasta"]);
+      liveMenu.forEach(function (m) {
+        if (!BUILTIN_COUNT_MARKERS.has(m.id) && !known.has(m.id)) {
+          items.push(m);
+          known.add(m.id);
+        }
+      });
+    }
+
+    listEl.innerHTML = "";
+    if (!items.length) {
+      var emptyLi = document.createElement("li");
+      emptyLi.textContent = "No items in this category yet.";
+      emptyLi.style.color = "var(--soft)";
+      listEl.appendChild(emptyLi);
+      return;
+    }
+    items.forEach(function (m) {
+      var li = document.createElement("li");
+      var wrap = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = m.name;
+      var sm = document.createElement("small");
+      sm.textContent = m.desc || "";
+      wrap.appendChild(b);
+      wrap.appendChild(sm);
+      var sp = document.createElement("span");
+      sp.className = "p";
+      sp.textContent = "\u20B9" + m.price;
+      li.appendChild(wrap);
+      li.appendChild(sp);
+      listEl.appendChild(li);
+    });
+  }
+
+  function syncHomeMenu() {
+    fetch("/api/menu")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.menu)) {
+          liveMenu = data.menu;
+          renderHomeMenu();
+        }
+      })
+      .catch(function () {});
+  }
+
+  syncHomeMenu();
+  window.addEventListener("focus", syncHomeMenu);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) syncHomeMenu(); });
+  setInterval(syncHomeMenu, 5000);
+})();
+</script>
+</body>
+</html>

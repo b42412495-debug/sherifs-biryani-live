@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sherif’s Biryani — Table Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --ink: #1f1608;
+      --soft: #5e5445;
+      --accent: #eab308;
+      --card: #ffffff;
+      --line: #e4dfd4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 400 14.5px/1.55 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+      padding-bottom: 110px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      font: 400 1.4rem "Rozha One", Georgia, serif;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .table-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 2px 9px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .visit-site-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .visit-site-btn:hover { background: #faf6ec; border-color: var(--ink); }
+
+    .wrap { width: min(760px, 92vw); margin: 22px auto 0; }
+    h1, h2, h3 { font-family: "Rozha One", Georgia, serif; font-weight: 400; margin: 0 0 0.3em; }
+    h1 { font-size: clamp(1.85rem, 4.5vw, 2.5rem); line-height: 1.08; }
+    .sub { color: var(--soft); margin: 0 0 1.1rem; font-size: 14px; }
+
+    .loc-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .loc-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      margin-right: 6px;
+    }
+    .loc-dot.warn { background: #dc2626; }
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--soft);
+      font: 500 13px "Inter", sans-serif;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font: inherit;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .menu-list { display: grid; gap: 10px; }
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dish-info { flex: 1; }
+    .dish-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .dish-name { font-weight: 600; font-size: 15.5px; line-height: 1.25; }
+    .dish-desc { font-size: 13px; color: var(--soft); margin: 2px 0 6px; }
+    .dish-price { font-weight: 700; font-size: 14.5px; }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #faf6ec;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-val { min-width: 18px; text-align: center; font-weight: 600; font-size: 14px; }
+
+    /* Cart Panel */
+    .cart-panel {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      margin-top: 12px;
+    }
+    .name-input {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      font: inherit;
+      background: #fff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--ink);
+      border: 1px solid #b8860b;
+      font: 600 14px "Inter", sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #ca8a04; }
+    .btn-full { width: 100%; margin-top: 14px; }
+    .btn-ghost { background: #fff; border-color: var(--line); }
+    .btn-ghost:hover { background: #faf6ec; border-color: var(--ink); }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(720px, 92vw);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 14px 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(31, 22, 8, 0.25);
+      z-index: 30;
+    }
+    .sticky-bar[hidden] { display: none; }
+    .sticky-btn {
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font: 600 13.5px "Inter", sans-serif;
+      cursor: pointer;
+    }
+
+    /* Status & Blocked & Rating Views */
+    .state-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .state-card[hidden], .view[hidden] { display: none; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .step {
+      padding: 11px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.55;
+    }
+    .step.active {
+      opacity: 1;
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .step.done {
+      opacity: 1;
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+      margin: 20px 0 8px;
+    }
+    .table-choice {
+      padding: 12px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #faf6ec;
+      color: var(--ink);
+      font: 600 14px "Inter", sans-serif;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .table-choice:hover, .table-choice.selected {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .table-choice:disabled {
+      background: #f3f4f6;
+      color: #9ca3af;
+      border-color: #e5e7eb;
+      cursor: not-allowed;
+    }
+    .star-btn {
+      font-size: 2.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d6d3d1;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .star-btn.lit, .star-btn:hover { color: var(--accent); transform: scale(1.12); }
+    .actions-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <a href="index.html" class="logo">Sherif’s Biryani</a>
+      <span class="table-pill" id="table-pill">Table 1</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Table Number Selection Screen (QR scan required) -->
+    <section class="state-card" id="table-select-view" hidden>
+      <h1>Scan Your Table QR Code</h1>
+      <p class="sub">Ordering is available only by scanning the QR code placed on your table at <strong>Sherif’s Biryani</strong>.</p>
+      <p style="font-size:13.5px;color:var(--soft);margin:0 0 14px;">Seated at a table? Pick your table number if you scanned without a table code:</p>
+      <div class="table-grid" id="table-grid"></div>
+      <div class="actions-row">
+        <button type="button" class="btn" id="proceed-table-btn" disabled>Proceed to Menu</button>
+        <a href="menu.html" class="btn btn-ghost">View Menu Only</a>
+      </div>
+    </section>
+
+    <!-- Table Occupied / Blocked Screen -->
+    <section class="state-card" id="occupied-view" hidden>
+      <h1 id="occupied-title">Table Currently Occupied</h1>
+      <p class="sub">An active order is already in progress for this table. Please choose an empty table or wait until our manager clears this table.</p>
+      <div class="actions-row">
+        <button type="button" class="btn" id="choose-other-table-btn">Select Another Table</button>
+        <a href="index.html" class="btn btn-ghost">Visit Our Website</a>
+      </div>
+    </section>
+
+    <!-- Outside Restaurant / Geofence Blocked Screen -->
+    <section class="state-card" id="outside-view" hidden>
+      <h1>Visit Sheriffs biryani to order</h1>
+      <p class="sub" id="outside-reason">
+        Table QR ordering is available only inside Sherif’s Biryani restaurant to prevent fake orders.
+      </p>
+      <p><strong>No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli, Karnataka 562112</strong></p>
+      <div class="actions-row">
+        <a href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer" class="btn">Open in Google Maps</a>
+        <a href="index.html" class="btn btn-ghost">Visit Our Website</a>
+        <button type="button" class="btn btn-ghost" id="retry-loc-btn">Retry Location Check</button>
+      </div>
+    </section>
+
+    <!-- Menu & Cart View -->
+    <section class="view" id="menu-view">
+      <h1>Our Menu</h1>
+      <p class="sub">Select your biryanis and quantity below. Your order goes straight to our kitchen.</p>
+
+      <div class="loc-banner" id="loc-banner">
+        <span><span class="loc-dot" id="loc-dot"></span><span id="loc-text">Checking restaurant location...</span></span>
+        <button type="button" class="visit-site-btn" id="recheck-loc-btn">Refresh Location</button>
+      </div>
+
+      <input type="search" id="menu-search" class="search-box" placeholder="Search biryani, shawarma, shakes, pizza..." />
+      <div class="cat-bar" id="cat-bar"></div>
+
+      <div class="menu-list" id="menu-list"></div>
+
+      <div class="cart-panel" id="cart-panel" hidden>
+        <h3>Your Table Cart</h3>
+        <div id="cart-rows"></div>
+        <div class="cart-total">
+          <span>Total Amount</span>
+          <span id="cart-total-amount">&#8377;0</span>
+        </div>
+        <input type="text" id="customer-name" class="name-input" placeholder="Your name (optional)" />
+        <p id="order-error" style="color:#b91c1c;font-size:13px;font-weight:600;margin:8px 0 0;" hidden></p>
+        <button type="button" class="btn btn-full" id="place-order-btn">Confirm &amp; Place Order</button>
+      </div>
+    </section>
+
+    <!-- Live Order Tracking View -->
+    <section class="state-card" id="status-view" hidden>
+      <h1 id="status-heading">Order Sent to Kitchen</h1>
+      <p class="sub">Order <strong id="order-id-label"></strong> &middot; <span id="order-table-label"></span></p>
+      <div class="steps">
+        <div class="step active" id="step-placed">1. Order Placed</div>
+        <div class="step" id="step-cooking">2. Cooking</div>
+        <div class="step" id="step-completed">3. Order Completed</div>
+      </div>
+      <p id="status-message">Our manager has received your order and is passing it to the cook.</p>
+      <div id="status-summary" style="text-align:left;margin-top:16px;"></div>
+      <div class="actions-row">
+        <a href="index.html" class="btn btn-ghost">Visit Our Website</a>
+      </div>
+    </section>
+
+    <!-- Google Maps Rating Screen (after Order Completed) -->
+    <section class="state-card" id="rating-view" hidden>
+      <h1>Thank You! Order Completed</h1>
+      <p class="sub">We hope you loved your meal at <strong>Sherif’s Biryani</strong>. Tap a star to rate us on Google Maps!</p>
+      <div class="stars" id="stars">
+        <button type="button" class="star-btn" data-star="1" aria-label="1 star">&#9733;</button>
+        <button type="button" class="star-btn" data-star="2" aria-label="2 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-star="3" aria-label="3 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-star="4" aria-label="4 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-star="5" aria-label="5 stars">&#9733;</button>
+      </div>
+      <p id="rating-hint" class="sub">Your rating will open our Google Maps page so your review goes straight to Google Maps.</p>
+      <div class="actions-row">
+        <a id="google-rate-btn" href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer" class="btn">Rate on Google Maps</a>
+        <a href="index.html" class="btn btn-ghost">Visit Our Website</a>
+        <button type="button" class="btn btn-ghost" id="new-order-btn">Place Another Order</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar" id="sticky-bar" hidden>
+    <span id="sticky-summary">0 items &middot; &#8377;0</span>
+    <button type="button" class="sticky-btn" id="view-cart-btn">View Cart &amp; Order</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const urlTable = params.get("table");
+    let tableNo = urlTable || null;
+    document.getElementById("table-pill").textContent = tableNo ? "Table " + tableNo : "Select Table";
+
+    let menuItems = [
+      {id:"biryani-rice",category:"Biryani's",name:"Biryani Rice",desc:"Fragrant saffron basmati dum rice",price:80,tag:"Biryani's"},
+      {id:"chicken-biryani",category:"Biryani's",name:"Chicken Biryani",desc:"Authentic slow-cooked dum chicken biryani",price:129,tag:"Bestseller"},
+      {id:"mutton-biryani",category:"Biryani's",name:"Mutton Biryani",desc:"Tender mutton layered with saffron rice",price:280,tag:"Chef's Pick"},
+      {id:"chicken-family-pack",category:"Biryani's",name:"Chicken Biryani Family Pack",desc:"Serves 4 + Unlimited Rice",price:530,tag:"Family Pack"},
+      {id:"mutton-family-pack",category:"Biryani's",name:"Mutton Biryani Family Pack",desc:"Serves 4 + Unlimited Rice",price:1150,tag:"Family Pack"},
+      {id:"rumali-roti",category:"Indian Breads",name:"Rumali Roti",desc:"Soft thin hand-tossed rumali roti",price:20,tag:"Indian Breads"},
+      {id:"kerala-paratha",category:"Indian Breads",name:"Kerala Paratha",desc:"Flaky layered Malabar paratha",price:30,tag:"Indian Breads"},
+      {id:"butter-chicken",category:"Gravies",name:"Butter Chicken",desc:"Rich creamy tomato butter gravy",price:180,tag:"Gravies"},
+      {id:"hyderabadi-chicken",category:"Gravies",name:"Hyderabadi Chicken",desc:"Spicy Hyderabadi style chicken gravy",price:180,tag:"Gravies"},
+      {id:"classic-shawarma",category:"Shawarma",name:"Classic Shawarma",desc:"Juicy grilled chicken roll with garlic mayo",price:100,tag:"Shawarma"},
+      {id:"special-shawarma",category:"Shawarma",name:"Special Shawarma (Peri Peri / Tandoori)",desc:"Peri Peri or Tandoori spiced shawarma",price:120,tag:"Shawarma"},
+      {id:"espresso",category:"Coffee & Tea",name:"Espresso",desc:"Strong single-shot espresso",price:70,tag:"Coffee"},
+      {id:"cappuccino",category:"Coffee & Tea",name:"Cappuccino",desc:"Rich espresso with steamed milk foam",price:109,tag:"Coffee"},
+      {id:"filter-coffee",category:"Coffee & Tea",name:"Filter Coffee",desc:"Traditional South Indian filter coffee",price:30,tag:"Coffee"},
+      {id:"hot-chocolate",category:"Coffee & Tea",name:"Hot Chocolate",desc:"Warm velvety cocoa",price:80,tag:"Coffee"},
+      {id:"cold-coffee-classic",category:"Coffee & Tea",name:"Cold Coffee Classic",desc:"Chilled blended iced coffee",price:90,tag:"Coffee"},
+      {id:"masala-chai",category:"Coffee & Tea",name:"Masala Chai",desc:"Spiced Indian milk tea",price:20,tag:"Tea"},
+      {id:"green-lemon-tea",category:"Coffee & Tea",name:"Green Tea / Lemon Tea",desc:"Refreshing brewed green or lemon tea",price:30,tag:"Tea"},
+      {id:"hot-mocha",category:"Coffee & Tea",name:"Hot Mocha",desc:"Chocolate-infused hot coffee",price:30,tag:"Tea"},
+      {id:"cold-coffee-shake",category:"Shakes",name:"Cold Coffee Shake",desc:"Creamy cold coffee shake",price:60,tag:"Shakes"},
+      {id:"chocolate-shake",category:"Shakes",name:"Chocolate Shake",desc:"Thick chocolate milkshake",price:70,tag:"Shakes"},
+      {id:"oreo-shake",category:"Shakes",name:"Oreo Shake",desc:"Crushed Oreo cookies & cream shake",price:70,tag:"Shakes"},
+      {id:"peanut-butter-shake",category:"Shakes",name:"Peanut Butter Shake",desc:"Rich creamy peanut butter shake",price:70,tag:"Shakes"},
+      {id:"butterscotch-shake",category:"Shakes",name:"Butterscotch Shake",desc:"Sweet caramelized butterscotch shake",price:70,tag:"Shakes"},
+      {id:"strawberry-shake",category:"Shakes",name:"Strawberry Shake",desc:"Fresh strawberry milkshake",price:60,tag:"Shakes"},
+      {id:"banana-shake",category:"Shakes",name:"Banana Shake",desc:"Fresh blended banana shake",price:65,tag:"Shakes"},
+      {id:"kitkat-shake",category:"Shakes",name:"Kit Kat Shake",desc:"Crunchy Kit Kat chocolate shake",price:70,tag:"Shakes"},
+      {id:"virgin-mojito",category:"Mocktails & Juices",name:"Virgin Mojito",desc:"Mint, lime & sparkling fizz",price:89,tag:"Mocktails"},
+      {id:"blue-lagoon",category:"Mocktails & Juices",name:"Blue Lagoon",desc:"Chilled citrus blue curacao cooler",price:89,tag:"Mocktails"},
+      {id:"strawberry-cooler",category:"Mocktails & Juices",name:"Strawberry Cooler",desc:"Refreshing strawberry fizz",price:89,tag:"Mocktails"},
+      {id:"green-apple-fizz",category:"Mocktails & Juices",name:"Green Apple Fizz",desc:"Crisp green apple sparkler",price:89,tag:"Mocktails"},
+      {id:"mint-cooler",category:"Mocktails & Juices",name:"Mint Cooler",desc:"Garden mint & lemon refresher",price:89,tag:"Mocktails"},
+      {id:"watermelon-cooler",category:"Mocktails & Juices",name:"Watermelon Cooler",desc:"Chilled watermelon refresher",price:89,tag:"Mocktails"},
+      {id:"cranberry",category:"Mocktails & Juices",name:"Cranberry",desc:"Chilled cranberry cooler",price:89,tag:"Mocktails"},
+      {id:"lemon-soda",category:"Mocktails & Juices",name:"Lemon Soda",desc:"Fresh lime sparkling soda",price:50,tag:"Juices"},
+      {id:"mousambi",category:"Mocktails & Juices",name:"Mousambi Juice",desc:"Fresh sweet lime juice",price:50,tag:"Juices"},
+      {id:"classic-veg-sandwich",category:"Sandwiches & Wraps",name:"Classic Veg Sandwich",desc:"Fresh veggies & herb spread",price:70,tag:"Sandwiches"},
+      {id:"bombay-grilled-sandwich",category:"Sandwiches & Wraps",name:"Bombay Grilled Sandwich",desc:"Crispy spiced Bombay-style toastie",price:80,tag:"Sandwiches"},
+      {id:"paneer-tikka-sandwich",category:"Sandwiches & Wraps",name:"Paneer Tikka Sandwich",desc:"Grilled smoky paneer tikka filling",price:90,tag:"Sandwiches"},
+      {id:"club-sandwich",category:"Sandwiches & Wraps",name:"Club Sandwich",desc:"Triple-layered toasted club sandwich",price:90,tag:"Sandwiches"},
+      {id:"corn-cheese-sandwich",category:"Sandwiches & Wraps",name:"Corn and Cheese Sandwich",desc:"Sweet corn & melted cheese",price:70,tag:"Sandwiches"},
+      {id:"chicken-tikka-roll",category:"Sandwiches & Wraps",name:"Chicken Tikka Roll",desc:"Spiced chicken tikka wrapped warm",price:80,tag:"Wraps"},
+      {id:"chicken-wrap",category:"Sandwiches & Wraps",name:"Chicken Wrap",desc:"Grilled chicken & crisp veggies wrap",price:80,tag:"Wraps"},
+      {id:"egg-mayo-sandwich",category:"Sandwiches & Wraps",name:"Egg Mayo Sandwich",desc:"Creamy egg salad sandwich",price:60,tag:"Sandwiches"},
+      {id:"peri-peri-fries",category:"Snacks",name:"Peri Peri Fries",desc:"Crispy fries tossed in peri peri spice",price:69,tag:"Snacks"},
+      {id:"fries",category:"Snacks",name:"Fries",desc:"Classic golden salted french fries",price:59,tag:"Snacks"},
+      {id:"loaded-fries",category:"Snacks",name:"Loaded Fries",desc:"Cheese & sauce loaded fries",price:90,tag:"Snacks"},
+      {id:"loaded-nachos",category:"Snacks",name:"Loaded Nachos",desc:"Crispy nachos with cheese & salsa",price:90,tag:"Snacks"},
+      {id:"chicken-popcorn",category:"Snacks",name:"Chicken Popcorn",desc:"Bite-sized crispy chicken popcorn",price:110,tag:"Snacks"},
+      {id:"loaded-chicken-popcorn",category:"Snacks",name:"Loaded Chicken Popcorn",desc:"Saucy cheese-loaded chicken popcorn",price:130,tag:"Snacks"},
+      {id:"veg-spring-roll",category:"Snacks",name:"Veg Spring Roll",desc:"Crispy golden vegetable spring rolls",price:60,tag:"Snacks"},
+      {id:"nuggets",category:"Snacks",name:"Nuggets",desc:"Crispy golden nuggets",price:60,tag:"Snacks"},
+      {id:"margherita-pizza",category:"Pizza & Burgers",name:"Margherita Pizza",desc:"Classic mozzarella & tomato basil",price:110,tag:"Pizza"},
+      {id:"farmhouse-pizza",category:"Pizza & Burgers",name:"Farmhouse Pizza",desc:"Loaded fresh farm veggies & cheese",price:139,tag:"Pizza"},
+      {id:"chicken-tikka-pizza",category:"Pizza & Burgers",name:"Chicken Tikka Pizza",desc:"Smoky chicken tikka & mozzarella",price:179,tag:"Pizza"},
+      {id:"veggie-deluxe-pizza",category:"Pizza & Burgers",name:"Veggie Deluxe Pizza",desc:"Assorted bell peppers, olives & corn",price:139,tag:"Pizza"},
+      {id:"classic-burger",category:"Pizza & Burgers",name:"Classic Burger",desc:"Crispy patty, lettuce & house sauce",price:109,tag:"Burger"},
+      {id:"cheese-burger",category:"Pizza & Burgers",name:"Cheese Burger",desc:"Melted cheddar burger",price:119,tag:"Burger"},
+      {id:"zinger-burger",category:"Pizza & Burgers",name:"Zinger Burger",desc:"Crunchy spiced zinger fillet burger",price:139,tag:"Burger"},
+      {id:"brownie-ice-cream",category:"Desserts",name:"Brownie with Ice Cream",desc:"Warm chocolate brownie with vanilla scoop",price:109,tag:"Desserts"},
+      {id:"chocolate-lava-cake",category:"Desserts",name:"Chocolate Lava Cake",desc:"Warm molten chocolate center cake",price:129,tag:"Desserts"},
+      {id:"vanilla-ice-cream",category:"Desserts",name:"Vanilla Ice Cream",desc:"Creamy classic vanilla scoop",price:70,tag:"Desserts"},
+      {id:"chocolate-ice-cream",category:"Desserts",name:"Chocolate Ice Cream",desc:"Rich Belgian chocolate scoop",price:70,tag:"Desserts"},
+      {id:"strawberry-delight",category:"Desserts",name:"Strawberry Delight",desc:"Sweet strawberry dessert cup",price:110,tag:"Desserts"},
+      {id:"white-sauce-pasta",category:"Pasta",name:"White Sauce Pasta",desc:"Creamy garlic parmesan penne",price:109,tag:"Pasta"},
+      {id:"red-sauce-pasta",category:"Pasta",name:"Red Sauce Pasta",desc:"Tangy herb tomato basil pasta",price:109,tag:"Pasta"},
+      {id:"alfredo-pasta",category:"Pasta",name:"Alfredo Pasta",desc:"Rich buttery Alfredo cream pasta",price:159,tag:"Pasta"},
+      {id:"pesto-pasta",category:"Pasta",name:"Pesto Pasta",desc:"Fresh basil pesto & pine-nut style pasta",price:129,tag:"Pasta"},
+      {id:"spicy-arrabbiata-pasta",category:"Pasta",name:"Spicy Arrabbiata Pasta",desc:"Fiery chili-garlic tomato pasta",price:159,tag:"Pasta"}
+    ];
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let occupiedTables = new Set();
+    let config = { geofenceEnabled: false, lat: 12.6815, lng: 77.4690, radiusMeters: 150, mapsUrl: "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6", tableCount: 10, tableNames: {} };
+    function getTableName(t) {
+      const key = String(t);
+      return (config.tableNames && config.tableNames[key]) || ("Table " + key);
+    }
+    const cart = new Map();
+    let userCoords = null;
+    let isInside = false;
+    let activeOrderId = tableNo ? (localStorage.getItem("sherifs_active_order_" + tableNo) || null) : null;
+    let pollTimer = null;
+
+    const tableSelectView = document.getElementById("table-select-view");
+    const occupiedView = document.getElementById("occupied-view");
+    const outsideView = document.getElementById("outside-view");
+    const menuView = document.getElementById("menu-view");
+    const statusView = document.getElementById("status-view");
+    const ratingView = document.getElementById("rating-view");
+    const stickyBar = document.getElementById("sticky-bar");
+
+    // Build Table 1 - Table 10 selector buttons
+    const tableGrid = document.getElementById("table-grid");
+    const proceedBtn = document.getElementById("proceed-table-btn");
+    let chosenTable = null;
+    function renderTableGrid() {
+      tableGrid.innerHTML = "";
+      chosenTable = null;
+      proceedBtn.disabled = true;
+      proceedBtn.textContent = "Proceed to Menu";
+      const totalTables = Number(config.tableCount) || 10;
+      for (let t = 1; t <= totalTables; t++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "table-choice";
+        const isBusy = occupiedTables.has(String(t));
+        const tName = getTableName(t);
+        b.textContent = isBusy ? `${tName} (Occupied)` : tName;
+        b.disabled = isBusy;
+        b.dataset.table = String(t);
+        b.addEventListener("click", () => {
+          chosenTable = String(t);
+          document.querySelectorAll(".table-choice").forEach((el) => el.classList.toggle("selected", el === b));
+          proceedBtn.disabled = false;
+          proceedBtn.textContent = "Proceed as " + getTableName(chosenTable);
+        });
+        tableGrid.appendChild(b);
+      }
+    }
+
+    document.getElementById("choose-other-table-btn").addEventListener("click", async () => {
+      const res = await fetch("/api/menu");
+      const data = await res.json();
+      occupiedTables = new Set((data.occupiedTables || []).map(String));
+      occupiedView.hidden = true;
+      menuView.hidden = true;
+      renderTableGrid();
+      tableSelectView.hidden = false;
+    });
+
+    proceedBtn.addEventListener("click", () => {
+      if (!chosenTable) return;
+      tableNo = chosenTable;
+      document.getElementById("table-pill").textContent = getTableName(tableNo);
+      history.replaceState(null, "", "?table=" + encodeURIComponent(tableNo));
+      tableSelectView.hidden = true;
+      activeOrderId = localStorage.getItem("sherifs_active_order_" + tableNo) || null;
+      resumeOrCheckLocation();
+    });
+
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function checkLocation() {
+      const dot = document.getElementById("loc-dot");
+      const text = document.getElementById("loc-text");
+
+      if (!config.geofenceEnabled) {
+        isInside = true;
+        dot.classList.remove("warn");
+        text.textContent = "Restaurant check-in active (" + getTableName(tableNo) + ")";
+        outsideView.hidden = true;
+        if (!activeOrderId) menuView.hidden = false;
+        return Promise.resolve(true);
+      }
+
+      if (!navigator.geolocation) {
+        isInside = false;
+        dot.classList.add("warn");
+        text.textContent = "Location unavailable";
+        showOutside("Please enable location services inside Sherif’s Biryani to order.");
+        return Promise.resolve(false);
+      }
+
+      text.textContent = "Verifying you are inside Sherif’s Biryani...";
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            const dist = haversineMeters(userCoords.lat, userCoords.lng, config.lat, config.lng);
+            if (dist <= config.radiusMeters) {
+              isInside = true;
+              dot.classList.remove("warn");
+              text.textContent = "Verified inside Sherif’s Biryani (" + Math.round(dist) + "m)";
+              outsideView.hidden = true;
+              if (!activeOrderId) menuView.hidden = false;
+              resolve(true);
+            } else {
+              isInside = false;
+              dot.classList.add("warn");
+              text.textContent = "Outside restaurant (" + Math.round(dist) + "m away)";
+              showOutside("You appear to be outside the restaurant (" + Math.round(dist) + "m away).");
+              resolve(false);
+            }
+          },
+          () => {
+            isInside = false;
+            dot.classList.add("warn");
+            text.textContent = "Location permission needed";
+            showOutside("Allow location access while seated at your table to place an order.");
+            resolve(false);
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+    }
+
+    function showOutside(reason) {
+      document.getElementById("outside-reason").textContent = reason;
+      outsideView.hidden = false;
+      menuView.hidden = true;
+      stickyBar.hidden = true;
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("cat-bar");
+      const cats = ["All", ...new Set(menuItems.map((m) => m.category || m.tag))];
+      bar.innerHTML = "";
+      cats.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cat-pill" + (cat === selectedCategory ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderCategories();
+          renderMenu();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    document.getElementById("menu-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderMenu();
+    });
+
+    function renderMenu() {
+      const list = document.getElementById("menu-list");
+      list.innerHTML = "";
+      const filtered = menuItems.filter((item) => {
+        const catMatch = selectedCategory === "All" || (item.category || item.tag) === selectedCategory;
+        const textMatch = !searchQuery || item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
+        return catMatch && textMatch;
+      });
+      if (!filtered.length) {
+        list.innerHTML = '<p class="sub">No matching dishes found.</p>';
+        renderCart();
+        return;
+      }
+      filtered.forEach((item) => {
+        const isOos = item.inStock === false;
+        const qty = isOos ? 0 : (cart.get(item.id) || 0);
+        const card = document.createElement("div");
+        card.className = "dish-card";
+        if (isOos) card.style.opacity = "0.62";
+        const info = document.createElement("div");
+        info.className = "dish-info";
+        const tagEl = document.createElement("span");
+        tagEl.className = "dish-tag";
+        tagEl.textContent = isOos ? "Out of Stock" : (item.tag || item.category || "");
+        if (isOos) {
+          tagEl.style.background = "#fee2e2";
+          tagEl.style.color = "#b91c1c";
+        }
+        const nameEl = document.createElement("div");
+        nameEl.className = "dish-name";
+        nameEl.textContent = item.name;
+        const descEl = document.createElement("div");
+        descEl.className = "dish-desc";
+        descEl.textContent = item.desc || "";
+        const priceEl = document.createElement("div");
+        priceEl.className = "dish-price";
+        priceEl.textContent = "\u20B9" + item.price;
+        info.appendChild(tagEl);
+        info.appendChild(nameEl);
+        info.appendChild(descEl);
+        info.appendChild(priceEl);
+
+        const qbox = document.createElement("div");
+        qbox.className = "qty-box";
+        if (isOos) {
+          const oosLabel = document.createElement("span");
+          oosLabel.style.cssText = "font-size:12px;font-weight:700;color:#b91c1c;padding:6px 10px;border:1px solid #fecaca;border-radius:8px;background:#fef2f2;white-space:nowrap;";
+          oosLabel.textContent = "Out of Stock";
+          qbox.appendChild(oosLabel);
+        } else {
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.className = "qty-btn";
+          decBtn.dataset.act = "dec";
+          decBtn.dataset.id = item.id;
+          decBtn.setAttribute("aria-label", "Decrease");
+          decBtn.textContent = "-";
+          const qval = document.createElement("span");
+          qval.className = "qty-val";
+          qval.textContent = String(qty);
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.className = "qty-btn";
+          incBtn.dataset.act = "inc";
+          incBtn.dataset.id = item.id;
+          incBtn.setAttribute("aria-label", "Increase");
+          incBtn.textContent = "+";
+          qbox.appendChild(decBtn);
+          qbox.appendChild(qval);
+          qbox.appendChild(incBtn);
+        }
+
+        card.appendChild(info);
+        card.appendChild(qbox);
+        list.appendChild(card);
+      });
+      renderCart();
+    }
+
+    function renderCart() {
+      let count = 0;
+      let total = 0;
+      const rows = document.getElementById("cart-rows");
+      rows.innerHTML = "";
+
+      menuItems.forEach((item) => {
+        const qty = cart.get(item.id) || 0;
+        if (qty > 0) {
+          count += qty;
+          const sub = qty * item.price;
+          total += sub;
+          const row = document.createElement("div");
+          row.className = "cart-row";
+          row.innerHTML = `<span>${item.name} &times; ${qty}</span><strong>&#8377;${sub}</strong>`;
+          rows.appendChild(row);
+        }
+      });
+
+      document.getElementById("cart-total-amount").innerHTML = "&#8377;" + total;
+      document.getElementById("cart-panel").hidden = count === 0;
+      stickyBar.hidden = count === 0 || !menuView.hidden === false ? count === 0 : true;
+      if (menuView.hidden) stickyBar.hidden = true;
+      document.getElementById("sticky-summary").innerHTML = `${count} item${count === 1 ? "" : "s"} &middot; &#8377;${total}`;
+    }
+
+    document.getElementById("menu-list").addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const cur = cart.get(id) || 0;
+      if (btn.dataset.act === "inc") cart.set(id, cur + 1);
+      else if (cur > 0) cart.set(id, cur - 1);
+      renderMenu();
+    });
+
+    document.getElementById("view-cart-btn").addEventListener("click", () => {
+      document.getElementById("cart-panel").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("place-order-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("place-order-btn");
+      const errEl = document.getElementById("order-error");
+      errEl.hidden = true;
+      errEl.textContent = "";
+
+      if (config.geofenceEnabled && !isInside) {
+        const ok = await checkLocation();
+        if (!ok) return;
+      }
+      const items = [];
+      cart.forEach((qty, id) => { if (qty > 0) items.push({ id, qty }); });
+      if (!items.length) return;
+
+      btn.disabled = true;
+      btn.textContent = "Placing Order...";
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            table: tableNo || "1",
+            customerName: document.getElementById("customer-name").value,
+            items,
+            lat: userCoords ? userCoords.lat : null,
+            lng: userCoords ? userCoords.lng : null,
+          }),
+        });
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) {}
+
+        if (!res.ok) {
+          if (data.error === "OUTSIDE_RESTAURANT") {
+            showOutside(data.message || "Visit Sheriffs biryani to order");
+          } else if (data.error === "TABLE_OCCUPIED") {
+            menuView.hidden = true;
+            stickyBar.hidden = true;
+            document.getElementById("occupied-title").textContent = getTableName(tableNo) + " is Currently Occupied";
+            occupiedView.hidden = false;
+          } else {
+            errEl.textContent = data.error || ("Order server unavailable (HTTP " + res.status + "). Open via your Python/Render URL.");
+            errEl.hidden = false;
+          }
+          return;
+        }
+        activeOrderId = data.id;
+        localStorage.setItem("sherifs_active_order_" + tableNo, activeOrderId);
+        cart.clear();
+        showOrderStatus(data);
+        startPolling();
+      } catch (err) {
+        errEl.textContent = "Could not connect to kitchen server. Please wait a moment and try again.";
+        errEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm & Place Order";
+      }
+    });
+
+    function showOrderStatus(order) {
+      menuView.hidden = true;
+      outsideView.hidden = true;
+      stickyBar.hidden = true;
+
+      if (order.status === "completed" || order.status === "done") {
+        statusView.hidden = true;
+        ratingView.hidden = false;
+        document.getElementById("google-rate-btn").href = config.mapsUrl;
+        return;
+      }
+
+      ratingView.hidden = true;
+      statusView.hidden = false;
+      document.getElementById("order-id-label").textContent = order.id;
+      document.getElementById("order-table-label").textContent = "Table " + order.table;
+
+      const sPlaced = document.getElementById("step-placed");
+      const sCook = document.getElementById("step-cooking");
+      const sDone = document.getElementById("step-completed");
+      sPlaced.className = "step done";
+      sCook.className = order.status === "cooking" ? "step active" : "step";
+      sDone.className = "step";
+
+      if (order.status === "cooking") {
+        document.getElementById("status-heading").textContent = "Your Biryani is Being Cooked!";
+        document.getElementById("status-message").textContent = "Our kitchen manager has assigned your order to the cook. Fresh dum biryani coming soon!";
+      } else {
+        document.getElementById("status-heading").textContent = "Order Sent to Kitchen";
+        document.getElementById("status-message").textContent = "Our manager has received your order and is passing it to the cook.";
+      }
+
+      const sumEl = document.getElementById("status-summary");
+      sumEl.innerHTML = order.items.map((i) => `<div class="cart-row"><span>${i.name} &times; ${i.qty}</span><strong>&#8377;${i.subtotal}</strong></div>`).join("") +
+        `<div class="cart-total"><span>Total</span><span>&#8377;${order.total}</span></div>`;
+    }
+
+    function startPolling() {
+      clearInterval(pollTimer);
+      if (!activeOrderId) return;
+      pollTimer = setInterval(async () => {
+        const res = await fetch("/api/orders/" + activeOrderId);
+        if (!res.ok) return;
+        const order = await res.json();
+        showOrderStatus(order);
+        if (order.status === "completed") clearInterval(pollTimer);
+      }, 2000);
+    }
+
+    // Star Rating -> Google Maps
+    document.getElementById("stars").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".star-btn");
+      if (!btn) return;
+      const val = Number(btn.dataset.star);
+      document.querySelectorAll(".star-btn").forEach((s) => {
+        s.classList.toggle("lit", Number(s.dataset.star) <= val);
+      });
+      if (activeOrderId) {
+        await fetch("/api/orders/" + activeOrderId, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rating: val }),
+        });
+      }
+      window.open(config.mapsUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("new-order-btn").addEventListener("click", () => {
+      localStorage.removeItem("sherifs_active_order_" + tableNo);
+      activeOrderId = null;
+      ratingView.hidden = true;
+      init();
+    });
+
+    document.getElementById("retry-loc-btn").addEventListener("click", checkLocation);
+    document.getElementById("recheck-loc-btn").addEventListener("click", checkLocation);
+
+    async function resumeOrCheckLocation() {
+      if (activeOrderId) {
+        const oRes = await fetch("/api/orders/" + activeOrderId);
+        if (oRes.ok) {
+          const order = await oRes.json();
+          if (order.status !== "done") {
+            showOrderStatus(order);
+            if (order.status !== "completed") startPolling();
+            return;
+          }
+        }
+        localStorage.removeItem("sherifs_active_order_" + tableNo);
+        activeOrderId = null;
+      }
+      if (occupiedTables.has(String(tableNo))) {
+        menuView.hidden = true;
+        outsideView.hidden = true;
+        stickyBar.hidden = true;
+        document.getElementById("occupied-title").textContent = getTableName(tableNo) + " is Currently Occupied";
+        occupiedView.hidden = false;
+        return;
+      }
+      occupiedView.hidden = true;
+      checkLocation();
+    }
+
+    let lastMenuSig = "";
+    async function refreshLiveMenu() {
+      try {
+        const res = await fetch("/api/menu");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.menu)) {
+          const sig = JSON.stringify(data.menu);
+          if (sig !== lastMenuSig) {
+            lastMenuSig = sig;
+            menuItems = data.menu;
+            const validIds = new Set(menuItems.filter((m) => m.inStock !== false).map((m) => m.id));
+            cart.forEach((_, id) => { if (!validIds.has(id)) cart.delete(id); });
+            renderCategories();
+            renderMenu();
+          }
+        }
+        if (data.config) {
+          config = data.config;
+          if (tableNo) document.getElementById("table-pill").textContent = getTableName(tableNo);
+        }
+        if (data.occupiedTables) occupiedTables = new Set(data.occupiedTables.map(String));
+      } catch (e) {}
+    }
+
+    async function init() {
+      await refreshLiveMenu();
+      renderCategories();
+      renderMenu();
+      renderTableGrid();
+
+      if (!tableNo) {
+        menuView.hidden = true;
+        outsideView.hidden = true;
+        occupiedView.hidden = true;
+        stickyBar.hidden = true;
+        tableSelectView.hidden = false;
+        return;
+      }
+
+      resumeOrCheckLocation();
+    }
+
+    init();
+    window.addEventListener("focus", refreshLiveMenu);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLiveMenu(); });
+    setInterval(refreshLiveMenu, 5000);
+  </script>
+</body>
+</html>

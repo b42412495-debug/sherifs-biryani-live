@@ -1,0 +1,914 @@
+{
+  "config": {
+    "restaurantName": "Sherif’s Biryani",
+    "lat": 12.6815,
+    "lng": 77.469,
+    "radiusMeters": 150,
+    "geofenceEnabled": false,
+    "mapsUrl": "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6",
+    "tableCount": 15,
+    "tableNames": {}
+  },
+  "menu": [
+    {
+      "id": "biryani-rice",
+      "category": "Biryani's",
+      "name": "Biryani Rice",
+      "desc": "Fragrant saffron basmati dum rice",
+      "price": 80,
+      "tag": "Biryani's",
+      "inStock": true
+    },
+    {
+      "id": "chicken-biryani",
+      "category": "Biryani's",
+      "name": "Chicken Biryani",
+      "desc": "Authentic slow-cooked dum chicken biryani",
+      "price": 129,
+      "tag": "Bestseller"
+    },
+    {
+      "id": "mutton-biryani",
+      "category": "Biryani's",
+      "name": "Mutton Biryani",
+      "desc": "Tender mutton layered with saffron rice",
+      "price": 280,
+      "tag": "Chef's Pick"
+    },
+    {
+      "id": "chicken-family-pack",
+      "category": "Biryani's",
+      "name": "Chicken Biryani Family Pack",
+      "desc": "Serves 4 + Unlimited Rice",
+      "price": 530,
+      "tag": "Family Pack"
+    },
+    {
+      "id": "mutton-family-pack",
+      "category": "Biryani's",
+      "name": "Mutton Biryani Family Pack",
+      "desc": "Serves 4 + Unlimited Rice",
+      "price": 1150,
+      "tag": "Family Pack"
+    },
+    {
+      "id": "rumali-roti",
+      "category": "Indian Breads",
+      "name": "Rumali Roti",
+      "desc": "Soft thin hand-tossed rumali roti",
+      "price": 20,
+      "tag": "Indian Breads"
+    },
+    {
+      "id": "kerala-paratha",
+      "category": "Indian Breads",
+      "name": "Kerala Paratha",
+      "desc": "Flaky layered Malabar paratha",
+      "price": 30,
+      "tag": "Indian Breads"
+    },
+    {
+      "id": "butter-chicken",
+      "category": "Gravies",
+      "name": "Butter Chicken",
+      "desc": "Rich creamy tomato butter gravy",
+      "price": 180,
+      "tag": "Gravies"
+    },
+    {
+      "id": "hyderabadi-chicken",
+      "category": "Gravies",
+      "name": "Hyderabadi Chicken",
+      "desc": "Spicy Hyderabadi style chicken gravy",
+      "price": 180,
+      "tag": "Gravies"
+    },
+    {
+      "id": "classic-shawarma",
+      "category": "Shawarma",
+      "name": "Classic Shawarma",
+      "desc": "Juicy grilled chicken roll with garlic mayo",
+      "price": 100,
+      "tag": "Shawarma"
+    },
+    {
+      "id": "special-shawarma",
+      "category": "Shawarma",
+      "name": "Special Shawarma (Peri Peri / Tandoori)",
+      "desc": "Peri Peri or Tandoori spiced shawarma",
+      "price": 120,
+      "tag": "Shawarma"
+    },
+    {
+      "id": "espresso",
+      "category": "Coffee & Tea",
+      "name": "Espresso",
+      "desc": "Strong single-shot espresso",
+      "price": 70,
+      "tag": "Coffee"
+    },
+    {
+      "id": "cappuccino",
+      "category": "Coffee & Tea",
+      "name": "Cappuccino",
+      "desc": "Rich espresso with steamed milk foam",
+      "price": 109,
+      "tag": "Coffee"
+    },
+    {
+      "id": "filter-coffee",
+      "category": "Coffee & Tea",
+      "name": "Filter Coffee",
+      "desc": "Traditional South Indian filter coffee",
+      "price": 30,
+      "tag": "Coffee"
+    },
+    {
+      "id": "hot-chocolate",
+      "category": "Coffee & Tea",
+      "name": "Hot Chocolate",
+      "desc": "Warm velvety cocoa",
+      "price": 80,
+      "tag": "Coffee"
+    },
+    {
+      "id": "cold-coffee-classic",
+      "category": "Coffee & Tea",
+      "name": "Cold Coffee Classic",
+      "desc": "Chilled blended iced coffee",
+      "price": 90,
+      "tag": "Coffee"
+    },
+    {
+      "id": "masala-chai",
+      "category": "Coffee & Tea",
+      "name": "Masala Chai",
+      "desc": "Spiced Indian milk tea",
+      "price": 20,
+      "tag": "Tea"
+    },
+    {
+      "id": "green-lemon-tea",
+      "category": "Coffee & Tea",
+      "name": "Green Tea / Lemon Tea",
+      "desc": "Refreshing brewed green or lemon tea",
+      "price": 30,
+      "tag": "Tea"
+    },
+    {
+      "id": "hot-mocha",
+      "category": "Coffee & Tea",
+      "name": "Hot Mocha",
+      "desc": "Chocolate-infused hot coffee",
+      "price": 30,
+      "tag": "Tea"
+    },
+    {
+      "id": "cold-coffee-shake",
+      "category": "Shakes",
+      "name": "Cold Coffee Shake",
+      "desc": "Creamy cold coffee shake",
+      "price": 60,
+      "tag": "Shakes"
+    },
+    {
+      "id": "chocolate-shake",
+      "category": "Shakes",
+      "name": "Chocolate Shake",
+      "desc": "Thick chocolate milkshake",
+      "price": 70,
+      "tag": "Shakes"
+    },
+    {
+      "id": "oreo-shake",
+      "category": "Shakes",
+      "name": "Oreo Shake",
+      "desc": "Crushed Oreo cookies & cream shake",
+      "price": 70,
+      "tag": "Shakes"
+    },
+    {
+      "id": "peanut-butter-shake",
+      "category": "Shakes",
+      "name": "Peanut Butter Shake",
+      "desc": "Rich creamy peanut butter shake",
+      "price": 70,
+      "tag": "Shakes"
+    },
+    {
+      "id": "butterscotch-shake",
+      "category": "Shakes",
+      "name": "Butterscotch Shake",
+      "desc": "Sweet caramelized butterscotch shake",
+      "price": 70,
+      "tag": "Shakes"
+    },
+    {
+      "id": "strawberry-shake",
+      "category": "Shakes",
+      "name": "Strawberry Shake",
+      "desc": "Fresh strawberry milkshake",
+      "price": 60,
+      "tag": "Shakes"
+    },
+    {
+      "id": "banana-shake",
+      "category": "Shakes",
+      "name": "Banana Shake",
+      "desc": "Fresh blended banana shake",
+      "price": 65,
+      "tag": "Shakes"
+    },
+    {
+      "id": "kitkat-shake",
+      "category": "Shakes",
+      "name": "Kit Kat Shake",
+      "desc": "Crunchy Kit Kat chocolate shake",
+      "price": 70,
+      "tag": "Shakes"
+    },
+    {
+      "id": "virgin-mojito",
+      "category": "Mocktails & Juices",
+      "name": "Virgin Mojito",
+      "desc": "Mint, lime & sparkling fizz",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "blue-lagoon",
+      "category": "Mocktails & Juices",
+      "name": "Blue Lagoon",
+      "desc": "Chilled citrus blue curacao cooler",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "strawberry-cooler",
+      "category": "Mocktails & Juices",
+      "name": "Strawberry Cooler",
+      "desc": "Refreshing strawberry fizz",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "green-apple-fizz",
+      "category": "Mocktails & Juices",
+      "name": "Green Apple Fizz",
+      "desc": "Crisp green apple sparkler",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "mint-cooler",
+      "category": "Mocktails & Juices",
+      "name": "Mint Cooler",
+      "desc": "Garden mint & lemon refresher",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "watermelon-cooler",
+      "category": "Mocktails & Juices",
+      "name": "Watermelon Cooler",
+      "desc": "Chilled watermelon refresher",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "cranberry",
+      "category": "Mocktails & Juices",
+      "name": "Cranberry",
+      "desc": "Chilled cranberry cooler",
+      "price": 89,
+      "tag": "Mocktails"
+    },
+    {
+      "id": "lemon-soda",
+      "category": "Mocktails & Juices",
+      "name": "Lemon Soda",
+      "desc": "Fresh lime sparkling soda",
+      "price": 50,
+      "tag": "Juices"
+    },
+    {
+      "id": "mousambi",
+      "category": "Mocktails & Juices",
+      "name": "Mousambi Juice",
+      "desc": "Fresh sweet lime juice",
+      "price": 50,
+      "tag": "Juices"
+    },
+    {
+      "id": "classic-veg-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Classic Veg Sandwich",
+      "desc": "Fresh veggies & herb spread",
+      "price": 70,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "bombay-grilled-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Bombay Grilled Sandwich",
+      "desc": "Crispy spiced Bombay-style toastie",
+      "price": 80,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "paneer-tikka-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Paneer Tikka Sandwich",
+      "desc": "Grilled smoky paneer tikka filling",
+      "price": 90,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "club-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Club Sandwich",
+      "desc": "Triple-layered toasted club sandwich",
+      "price": 90,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "corn-cheese-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Corn and Cheese Sandwich",
+      "desc": "Sweet corn & melted cheese",
+      "price": 70,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "chicken-tikka-roll",
+      "category": "Sandwiches & Wraps",
+      "name": "Chicken Tikka Roll",
+      "desc": "Spiced chicken tikka wrapped warm",
+      "price": 80,
+      "tag": "Wraps"
+    },
+    {
+      "id": "chicken-wrap",
+      "category": "Sandwiches & Wraps",
+      "name": "Chicken Wrap",
+      "desc": "Grilled chicken & crisp veggies wrap",
+      "price": 80,
+      "tag": "Wraps"
+    },
+    {
+      "id": "egg-mayo-sandwich",
+      "category": "Sandwiches & Wraps",
+      "name": "Egg Mayo Sandwich",
+      "desc": "Creamy egg salad sandwich",
+      "price": 60,
+      "tag": "Sandwiches"
+    },
+    {
+      "id": "peri-peri-fries",
+      "category": "Snacks",
+      "name": "Peri Peri Fries",
+      "desc": "Crispy fries tossed in peri peri spice",
+      "price": 69,
+      "tag": "Snacks"
+    },
+    {
+      "id": "fries",
+      "category": "Snacks",
+      "name": "Fries",
+      "desc": "Classic golden salted french fries",
+      "price": 59,
+      "tag": "Snacks"
+    },
+    {
+      "id": "loaded-fries",
+      "category": "Snacks",
+      "name": "Loaded Fries",
+      "desc": "Cheese & sauce loaded fries",
+      "price": 90,
+      "tag": "Snacks"
+    },
+    {
+      "id": "loaded-nachos",
+      "category": "Snacks",
+      "name": "Loaded Nachos",
+      "desc": "Crispy nachos with cheese & salsa",
+      "price": 90,
+      "tag": "Snacks"
+    },
+    {
+      "id": "chicken-popcorn",
+      "category": "Snacks",
+      "name": "Chicken Popcorn",
+      "desc": "Bite-sized crispy chicken popcorn",
+      "price": 110,
+      "tag": "Snacks"
+    },
+    {
+      "id": "loaded-chicken-popcorn",
+      "category": "Snacks",
+      "name": "Loaded Chicken Popcorn",
+      "desc": "Saucy cheese-loaded chicken popcorn",
+      "price": 130,
+      "tag": "Snacks"
+    },
+    {
+      "id": "veg-spring-roll",
+      "category": "Snacks",
+      "name": "Veg Spring Roll",
+      "desc": "Crispy golden vegetable spring rolls",
+      "price": 60,
+      "tag": "Snacks"
+    },
+    {
+      "id": "nuggets",
+      "category": "Snacks",
+      "name": "Nuggets",
+      "desc": "Crispy golden nuggets",
+      "price": 60,
+      "tag": "Snacks"
+    },
+    {
+      "id": "margherita-pizza",
+      "category": "Pizza & Burgers",
+      "name": "Margherita Pizza",
+      "desc": "Classic mozzarella & tomato basil",
+      "price": 110,
+      "tag": "Pizza"
+    },
+    {
+      "id": "farmhouse-pizza",
+      "category": "Pizza & Burgers",
+      "name": "Farmhouse Pizza",
+      "desc": "Loaded fresh farm veggies & cheese",
+      "price": 139,
+      "tag": "Pizza"
+    },
+    {
+      "id": "chicken-tikka-pizza",
+      "category": "Pizza & Burgers",
+      "name": "Chicken Tikka Pizza",
+      "desc": "Smoky chicken tikka & mozzarella",
+      "price": 179,
+      "tag": "Pizza"
+    },
+    {
+      "id": "veggie-deluxe-pizza",
+      "category": "Pizza & Burgers",
+      "name": "Veggie Deluxe Pizza",
+      "desc": "Assorted bell peppers, olives & corn",
+      "price": 139,
+      "tag": "Pizza"
+    },
+    {
+      "id": "classic-burger",
+      "category": "Pizza & Burgers",
+      "name": "Classic Burger",
+      "desc": "Crispy patty, lettuce & house sauce",
+      "price": 109,
+      "tag": "Burger"
+    },
+    {
+      "id": "cheese-burger",
+      "category": "Pizza & Burgers",
+      "name": "Cheese Burger",
+      "desc": "Melted cheddar burger",
+      "price": 119,
+      "tag": "Burger"
+    },
+    {
+      "id": "zinger-burger",
+      "category": "Pizza & Burgers",
+      "name": "Zinger Burger",
+      "desc": "Crunchy spiced zinger fillet burger",
+      "price": 139,
+      "tag": "Burger"
+    },
+    {
+      "id": "brownie-ice-cream",
+      "category": "Desserts",
+      "name": "Brownie with Ice Cream",
+      "desc": "Warm chocolate brownie with vanilla scoop",
+      "price": 109,
+      "tag": "Desserts"
+    },
+    {
+      "id": "chocolate-lava-cake",
+      "category": "Desserts",
+      "name": "Chocolate Lava Cake",
+      "desc": "Warm molten chocolate center cake",
+      "price": 129,
+      "tag": "Desserts"
+    },
+    {
+      "id": "vanilla-ice-cream",
+      "category": "Desserts",
+      "name": "Vanilla Ice Cream",
+      "desc": "Creamy classic vanilla scoop",
+      "price": 70,
+      "tag": "Desserts"
+    },
+    {
+      "id": "chocolate-ice-cream",
+      "category": "Desserts",
+      "name": "Chocolate Ice Cream",
+      "desc": "Rich Belgian chocolate scoop",
+      "price": 70,
+      "tag": "Desserts"
+    },
+    {
+      "id": "strawberry-delight",
+      "category": "Desserts",
+      "name": "Strawberry Delight",
+      "desc": "Sweet strawberry dessert cup",
+      "price": 110,
+      "tag": "Desserts"
+    },
+    {
+      "id": "white-sauce-pasta",
+      "category": "Pasta",
+      "name": "White Sauce Pasta",
+      "desc": "Creamy garlic parmesan penne",
+      "price": 109,
+      "tag": "Pasta"
+    },
+    {
+      "id": "red-sauce-pasta",
+      "category": "Pasta",
+      "name": "Red Sauce Pasta",
+      "desc": "Tangy herb tomato basil pasta",
+      "price": 109,
+      "tag": "Pasta"
+    },
+    {
+      "id": "alfredo-pasta",
+      "category": "Pasta",
+      "name": "Alfredo Pasta",
+      "desc": "Rich buttery Alfredo cream pasta",
+      "price": 159,
+      "tag": "Pasta"
+    },
+    {
+      "id": "pesto-pasta",
+      "category": "Pasta",
+      "name": "Pesto Pasta",
+      "desc": "Fresh basil pesto & pine-nut style pasta",
+      "price": 129,
+      "tag": "Pasta"
+    },
+    {
+      "id": "spicy-arrabbiata-pasta",
+      "category": "Pasta",
+      "name": "Spicy Arrabbiata Pasta",
+      "desc": "Fiery chili-garlic tomato pasta",
+      "price": 159,
+      "tag": "Pasta"
+    }
+  ],
+  "orders": [],
+  "earnings": [
+    {
+      "id": "SB-84D0E1",
+      "table": "2",
+      "customerName": "Bhargav",
+      "items": [
+        {
+          "id": "chicken-dum",
+          "name": "Chicken dum biryani",
+          "price": 250,
+          "qty": 2,
+          "subtotal": 500
+        }
+      ],
+      "total": 500,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797746820709,
+      "updatedAt": 1797747412707
+    },
+    {
+      "id": "SB-12B7F6",
+      "table": "8",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "chicken-dum",
+          "name": "Chicken dum biryani",
+          "price": 250,
+          "qty": 1,
+          "subtotal": 250
+        },
+        {
+          "id": "mutton-dum",
+          "name": "Mutton biryani",
+          "price": 380,
+          "qty": 1,
+          "subtotal": 380
+        }
+      ],
+      "total": 630,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797746995251,
+      "updatedAt": 1797747595591
+    },
+    {
+      "id": "SB-DD5762",
+      "table": "1",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "mutton-dum",
+          "name": "Mutton biryani",
+          "price": 380,
+          "qty": 1,
+          "subtotal": 380
+        },
+        {
+          "id": "egg-biryani",
+          "name": "Egg biryani",
+          "price": 180,
+          "qty": 1,
+          "subtotal": 180
+        },
+        {
+          "id": "veg-biryani",
+          "name": "Veg biryani",
+          "price": 170,
+          "qty": 1,
+          "subtotal": 170
+        }
+      ],
+      "total": 730,
+      "status": "done",
+      "rating": 5,
+      "createdAt": 1797747022492,
+      "updatedAt": 1797747616444
+    },
+    {
+      "id": "SB-A0354B",
+      "table": "9",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "chicken-dum",
+          "name": "Chicken dum biryani",
+          "price": 250,
+          "qty": 1,
+          "subtotal": 250
+        }
+      ],
+      "total": 250,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797747544954,
+      "updatedAt": 1797747625532
+    },
+    {
+      "id": "SB-B694AD",
+      "table": "4",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "chicken-dum",
+          "name": "Chicken dum biryani",
+          "price": 250,
+          "qty": 1,
+          "subtotal": 250
+        },
+        {
+          "id": "mutton-dum",
+          "name": "Mutton biryani",
+          "price": 380,
+          "qty": 1,
+          "subtotal": 380
+        },
+        {
+          "id": "egg-biryani",
+          "name": "Egg biryani",
+          "price": 180,
+          "qty": 1,
+          "subtotal": 180
+        },
+        {
+          "id": "veg-biryani",
+          "name": "Veg biryani",
+          "price": 170,
+          "qty": 1,
+          "subtotal": 170
+        }
+      ],
+      "total": 980,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797747574279,
+      "updatedAt": 1797747624183
+    },
+    {
+      "id": "SB-6929B8",
+      "table": "2",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "chicken-dum",
+          "name": "Chicken dum biryani",
+          "price": 250,
+          "qty": 1,
+          "subtotal": 250
+        }
+      ],
+      "total": 250,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797747610328,
+      "updatedAt": 1797747622986
+    },
+    {
+      "id": "SB-6CD896",
+      "table": "2",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "brownie-ice-cream",
+          "name": "Brownie with Ice Cream",
+          "price": 109,
+          "qty": 1,
+          "subtotal": 109
+        },
+        {
+          "id": "biryani-rice",
+          "name": "Biryani Rice",
+          "price": 80,
+          "qty": 1,
+          "subtotal": 80
+        },
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "price": 129,
+          "qty": 1,
+          "subtotal": 129
+        },
+        {
+          "id": "chicken-family-pack",
+          "name": "Chicken Biryani Family Pack",
+          "price": 530,
+          "qty": 1,
+          "subtotal": 530
+        },
+        {
+          "id": "filter-coffee",
+          "name": "Filter Coffee",
+          "price": 30,
+          "qty": 2,
+          "subtotal": 60
+        },
+        {
+          "id": "oreo-shake",
+          "name": "Oreo Shake",
+          "price": 70,
+          "qty": 2,
+          "subtotal": 140
+        },
+        {
+          "id": "blue-lagoon",
+          "name": "Blue Lagoon",
+          "price": 89,
+          "qty": 2,
+          "subtotal": 178
+        },
+        {
+          "id": "classic-veg-sandwich",
+          "name": "Classic Veg Sandwich",
+          "price": 70,
+          "qty": 1,
+          "subtotal": 70
+        }
+      ],
+      "total": 1296,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797748408784,
+      "updatedAt": 1797748466924,
+      "doneAt": 1797748466924
+    },
+    {
+      "id": "SB-9D5BCB",
+      "table": "1",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "biryani-rice",
+          "name": "Biryani Rice",
+          "price": 80,
+          "qty": 1,
+          "subtotal": 80
+        },
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "price": 129,
+          "qty": 1,
+          "subtotal": 129
+        },
+        {
+          "id": "mutton-biryani",
+          "name": "Mutton Biryani",
+          "price": 280,
+          "qty": 1,
+          "subtotal": 280
+        }
+      ],
+      "total": 489,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797750509363,
+      "updatedAt": 1797750839480,
+      "doneAt": 1797750839480
+    },
+    {
+      "id": "SB-58603B",
+      "table": "7",
+      "customerName": "Bhargav Sahu",
+      "items": [
+        {
+          "id": "biryani-rice",
+          "name": "Biryani Rice",
+          "price": 80,
+          "qty": 2,
+          "subtotal": 160
+        },
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "price": 129,
+          "qty": 1,
+          "subtotal": 129
+        }
+      ],
+      "total": 289,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797759607750,
+      "updatedAt": 1798121876485,
+      "doneAt": 1798121876485
+    },
+    {
+      "id": "SB-057A58",
+      "table": "4",
+      "customerName": "Test Customer",
+      "items": [
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "price": 129,
+          "qty": 1,
+          "subtotal": 129
+        },
+        {
+          "id": "mutton-biryani",
+          "name": "Mutton Biryani",
+          "price": 280,
+          "qty": 1,
+          "subtotal": 280
+        }
+      ],
+      "total": 409,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1797770624897,
+      "updatedAt": 1797770676164,
+      "doneAt": 1797770676164
+    },
+    {
+      "id": "SB-1CD9EC",
+      "table": "7",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "biryani-rice",
+          "name": "Biryani Rice",
+          "price": 80,
+          "qty": 1,
+          "subtotal": 80
+        },
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "price": 129,
+          "qty": 1,
+          "subtotal": 129
+        }
+      ],
+      "total": 209,
+      "status": "done",
+      "rating": null,
+      "createdAt": 1798140777413,
+      "updatedAt": 1798140801551,
+      "doneAt": 1798140801551
+    }
+  ],
+  "auth": {
+    "passHash": "5bae489ad94eec4fe08802ce21a79277$b4c1b518f706359a830482b94e4337f2357d8b417a464bb2e0bf8b207a69b8b4",
+    "username": "sheriff"
+  }
+}
