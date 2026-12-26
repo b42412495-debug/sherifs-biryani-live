@@ -71,12 +71,12 @@ DEFAULT_DATA = {
         "tableNames": {},
     },
     "menu": [
-        # BIRYANI'S
-        {"id": "biryani-rice", "category": "Biryani's", "name": "Biryani Rice", "desc": "Fragrant saffron basmati dum rice", "price": 80, "tag": "Biryani's"},
-        {"id": "chicken-biryani", "category": "Biryani's", "name": "Chicken Biryani", "desc": "Authentic slow-cooked dum chicken biryani", "price": 129, "tag": "Bestseller"},
-        {"id": "mutton-biryani", "category": "Biryani's", "name": "Mutton Biryani", "desc": "Tender mutton layered with saffron rice", "price": 280, "tag": "Chef's Pick"},
-        {"id": "chicken-family-pack", "category": "Biryani's", "name": "Chicken Biryani Family Pack", "desc": "Serves 4 + Unlimited Rice", "price": 530, "tag": "Family Pack"},
-        {"id": "mutton-family-pack", "category": "Biryani's", "name": "Mutton Biryani Family Pack", "desc": "Serves 4 + Unlimited Rice", "price": 1150, "tag": "Family Pack"},
+        # BIRYANIS
+        {"id": "biryani-rice", "category": "Biryanis", "name": "Biryani Rice", "desc": "Fragrant saffron basmati dum rice", "price": 80, "tag": "Biryanis"},
+        {"id": "chicken-biryani", "category": "Biryanis", "name": "Chicken Biryani", "desc": "Tender chicken pieces cooked on dum with aromatic basmati rice", "price": 129, "tag": "Bestseller"},
+        {"id": "mutton-biryani", "category": "Biryanis", "name": "Mutton Biryani", "desc": "Tender mutton layered with saffron rice", "price": 280, "tag": "Chef's Pick"},
+        {"id": "chicken-family-pack", "category": "Biryanis", "name": "Chicken Biryani Family Pack", "desc": "Serves 4 + Unlimited Rice", "price": 530, "tag": "Family Pack"},
+        {"id": "mutton-family-pack", "category": "Biryanis", "name": "Mutton Biryani Family Pack", "desc": "Serves 4 + Unlimited Rice", "price": 1150, "tag": "Family Pack"},
         # INDIAN BREAD'S
         {"id": "rumali-roti", "category": "Indian Breads", "name": "Rumali Roti", "desc": "Soft thin hand-tossed rumali roti", "price": 20, "tag": "Indian Breads"},
         {"id": "kerala-paratha", "category": "Indian Breads", "name": "Kerala Paratha", "desc": "Flaky layered Malabar paratha", "price": 30, "tag": "Indian Breads"},

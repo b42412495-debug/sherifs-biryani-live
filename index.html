@@ -230,14 +230,15 @@ section { padding: 68px 5vw; }
   gap: 44px;
   align-items: center;
 }
-.pillars { display: grid; gap: 12px; }
+.pillars { display: grid; gap: 18px; }
 .pillar {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--amber);
+  border-radius: 0;
+  padding: 4px 0 4px 16px;
 }
-.pillar strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.pillar strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
 .pillar span { font-size: 13.5px; color: var(--soft); }
 
 .menu-list {
@@ -256,8 +257,9 @@ section { padding: 68px 5vw; }
 .menu-list b { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; }
 .menu-list small { display: block; color: var(--soft); font-size: 13px; }
 .menu-list .p { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.home-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
-.home-cat-btn { background: #fff; color: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: 600 13px/1 inherit; cursor: pointer; transition: all 0.15s ease; }
+.home-cats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 14px 0 6px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
+.home-cats::-webkit-scrollbar { display: none; }
+.home-cat-btn { flex: 0 0 auto; white-space: nowrap; background: #fff; color: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: 600 13px/1 inherit; cursor: pointer; transition: all 0.15s ease; }
 .home-cat-btn:hover { border-color: var(--ink); color: var(--ink); }
 .home-cat-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
@@ -279,8 +281,8 @@ section { padding: 68px 5vw; }
   background: rgba(255, 255, 255, 0.02);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
+  justify-content: flex-start;
+  gap: 18px;
 }
 .visit-kicker {
   font-size: 12px;
@@ -331,7 +333,7 @@ section { padding: 68px 5vw; }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-top: 6px;
+  margin-top: 2px;
 }
 .social-circle {
   width: 42px;
@@ -499,7 +501,7 @@ footer a { color: #f2b200; text-decoration: none; }
 
     <div class="header-right">
       <span class="hours-pill">Open: 11:00 AM – 11:00 PM</span>
-      <a href="menu.html" class="btn-amber">See Menu &rarr;</a>
+      <a href="order.html" class="btn-amber">Table Order &rarr;</a>
     </div>
   </div>
 </header>
@@ -511,9 +513,9 @@ footer a { color: #f2b200; text-decoration: none; }
       <div>
         <h1 class="hero-title">Sherif’s Biryani</h1>
         <p class="hero-tagline">The Art of Slow-Cooked Claypot Dum Biryani</p>
-        <p class="hero-desc">Slow-cooked on dum in clay. Sealed, simmered and served steaming.</p>
+        <p class="hero-desc">Sealed with dough and slow-simmered over gentle embers. Served piping hot straight to your table.</p>
         <div class="hero-actions">
-          <a href="menu.html" class="btn-amber">See the menu &rarr;</a>
+          <a href="menu.html" class="btn-amber">View menu &rarr;</a>
           <a href="#visit" class="btn-outline">Visit Restaurant</a>
         </div>
         <div class="hero-foot-meta">Authentic Dum Biryani &middot; Handcrafted Clay Pots &middot; Dine-in &amp; Takeaway</div>
@@ -569,7 +571,7 @@ footer a { color: #f2b200; text-decoration: none; }
       <div class="pillars">
         <div class="pillar"><strong>Hand-Layered Dum</strong><span>Marinated cuts, saffron milk, and crispy birista sealed under dough.</span></div>
         <div class="pillar"><strong>24-Month Aged Basmati</strong><span>Fluffy, long-grain rice that stays separate and fragrant in every bite.</span></div>
-        <div class="pillar"><strong>Freshly Ground Spices</strong><span>Whole green cardamom, star anise, cloves, and Kashmiri saffron.</span></div>
+        <div class="pillar"><strong>Freshly Ground Spices</strong><span>Whole green cardamom, star anise, and cloves, freshly ground in-house with Kashmiri saffron.</span></div>
       </div>
     </div>
   </section>
@@ -581,7 +583,7 @@ footer a { color: #f2b200; text-decoration: none; }
       <div class="home-cats" id="home-menu-cats"></div>
       <ul class="menu-list" id="home-menu-list">
         <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div><span class="p">&#8377;80</span></li>
-        <li><div><b>Chicken Biryani</b><small>Authentic slow-cooked dum chicken biryani</small></div><span class="p">&#8377;129</span></li>
+        <li><div><b>Chicken Biryani</b><small>Tender chicken pieces cooked on dum with aromatic basmati rice</small></div><span class="p">&#8377;129</span></li>
         <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div><span class="p">&#8377;280</span></li>
         <li><div><b>Chicken Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;530</span></li>
         <li><div><b>Mutton Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;1150</span></li>
@@ -665,7 +667,7 @@ footer a { color: #f2b200; text-decoration: none; }
 
 <footer>
   <div class="footer-inner">
-    <span>&copy; 2026 Sherif’s Biryani &middot; Harohalli, Karnataka</span>
+    <span>&copy; 2026 Shariff's Biryani &middot; Harohalli, Karnataka</span>
     <a href="menu.html">Full Menu</a>
   </div>
 </footer>
@@ -724,10 +726,10 @@ footer a { color: #f2b200; text-decoration: none; }
 <script>
 /* Live menu sync on homepage from /api/menu */
 (function () {
-  var BASE_CAT = "Biryani's";
+  var BASE_CAT = "Biryanis";
   var activeCat = "__highlights__";
   var liveMenu = [];
-  var DEFAULT_CATS = new Set(["Biryani's","Indian Breads","Gravies","Shawarma","Coffee & Tea","Shakes","Mocktails & Juices","Sandwiches & Wraps","Snacks","Pizza & Burgers","Desserts","Pasta"]);
+  var DEFAULT_CATS = new Set(["Biryanis","Indian Breads","Gravies","Shawarma","Coffee & Tea","Shakes","Mocktails & Juices","Sandwiches & Wraps","Snacks","Pizza & Burgers","Desserts","Pasta"]);
   var DEFAULT_SIG_IDS = new Set(["biryani-rice","chicken-biryani","mutton-biryani","chicken-family-pack","mutton-family-pack"]);
 
   function renderHomeMenu() {
