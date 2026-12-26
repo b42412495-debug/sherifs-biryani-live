@@ -537,7 +537,6 @@ footer a { color: #f2b200; text-decoration: none; }
           <div class="sig-info">
             <div class="sig-title">Signature Chicken Biryani</div>
             <div class="sig-desc">Saffron basmati &amp; dum-cooked chicken</div>
-            <div class="sig-price">&#8377;129</div>
           </div>
         </a>
         <a href="menu.html" class="sig-card" data-menu-id="mutton-biryani">
@@ -545,7 +544,6 @@ footer a { color: #f2b200; text-decoration: none; }
           <div class="sig-info">
             <div class="sig-title">Slow-Cooked Mutton Biryani</div>
             <div class="sig-desc">Tender cuts layered with whole spices</div>
-            <div class="sig-price">&#8377;280</div>
           </div>
         </a>
         <a href="menu.html" class="sig-card" data-menu-id="chicken-family-pack">
@@ -553,7 +551,6 @@ footer a { color: #f2b200; text-decoration: none; }
           <div class="sig-info">
             <div class="sig-title">Chicken Family Pack</div>
             <div class="sig-desc">Serves 4 + Unlimited Rice</div>
-            <div class="sig-price">&#8377;530</div>
           </div>
         </a>
       </div>
@@ -582,11 +579,11 @@ footer a { color: #f2b200; text-decoration: none; }
       <h2 class="sec-heading">Our menu</h2>
       <div class="home-cats" id="home-menu-cats"></div>
       <ul class="menu-list" id="home-menu-list">
-        <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div><span class="p">&#8377;80</span></li>
-        <li><div><b>Chicken Biryani</b><small>Tender chicken pieces cooked on dum with aromatic basmati rice</small></div><span class="p">&#8377;129</span></li>
-        <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div><span class="p">&#8377;280</span></li>
-        <li><div><b>Chicken Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;530</span></li>
-        <li><div><b>Mutton Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div><span class="p">&#8377;1150</span></li>
+        <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div></li>
+        <li><div><b>Chicken Biryani</b><small>Tender chicken pieces cooked on dum with aromatic basmati rice</small></div></li>
+        <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div></li>
+        <li><div><b>Chicken Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div></li>
+        <li><div><b>Mutton Biryani Family Pack</b><small>Serves 4 + Unlimited Rice</small></div></li>
       </ul>
       <p style="color:var(--soft);font-size:13.5px;margin-bottom:16px;">Plus Indian Breads, Gravies, Shawarma, Coffee, Shakes, Mocktails, Snacks, Pizza, Pasta &amp; Desserts. Scan your table QR inside the restaurant to order.</p>
       <a href="menu.html" class="btn-amber" style="padding:11px 22px;font-size:14px;">See Full Menu &rarr;</a>
@@ -743,10 +740,9 @@ footer a { color: #f2b200; text-decoration: none; }
       var item = byId.get(card.dataset.menuId);
       if (!item) { card.style.display = "none"; return; }
       card.style.display = "";
-      var t = card.querySelector(".sig-title"), d = card.querySelector(".sig-desc"), p = card.querySelector(".sig-price");
+      var t = card.querySelector(".sig-title"), d = card.querySelector(".sig-desc");
       if (t) t.textContent = item.name;
       if (d) d.textContent = item.desc || "";
-      if (p) p.textContent = "\u20B9" + item.price;
     });
 
     var cats = [...new Set(liveMenu.map(function (m) { return m.category || m.tag; }).filter(Boolean))];
@@ -798,11 +794,7 @@ footer a { color: #f2b200; text-decoration: none; }
       sm.textContent = m.desc || "";
       wrap.appendChild(b);
       wrap.appendChild(sm);
-      var sp = document.createElement("span");
-      sp.className = "p";
-      sp.textContent = "\u20B9" + m.price;
       li.appendChild(wrap);
-      li.appendChild(sp);
       listEl.appendChild(li);
     });
   }
