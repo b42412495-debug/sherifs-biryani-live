@@ -551,6 +551,28 @@
         <button type="button" id="toggle-forgot-btn" style="background:none;border:none;padding:0;font:500 13px inherit;color:var(--brand);cursor:pointer;">Forgot password?</button>
       </div>
 
+      <!-- First-Time Setup Form (shown only if no manager password is configured yet) -->
+      <div id="setup-wrap" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);" hidden>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px;">First-Time Manager Setup</div>
+        <p class="login-sub" style="margin-bottom:12px;">Create your manager password and pass key (saved securely in your database).</p>
+        <form class="login-form" id="setup-form">
+          <div class="field">
+            <label for="setup-user">Username</label>
+            <input type="text" id="setup-user" class="input" value="sheriff" required />
+          </div>
+          <div class="field">
+            <label for="setup-pass">Password (min 6 chars)</label>
+            <input type="password" id="setup-pass" class="input" minlength="6" required />
+          </div>
+          <div class="field">
+            <label for="setup-passkey">Recovery Pass Key (min 4 chars)</label>
+            <input type="password" id="setup-passkey" class="input" minlength="4" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="setup-submit-btn" style="width:100%;">Save &amp; Continue</button>
+        </form>
+        <p id="setup-msg" style="margin:10px 0 0;font-size:13px;font-weight:600;" hidden></p>
+      </div>
+
       <!-- Forgot Password / Pass Key Form (shown only when Forgot password? is clicked) -->
       <div id="forgot-wrap" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);" hidden>
         <div style="font-weight:700;font-size:14px;margin-bottom:10px;">Reset Password with Pass Key</div>
@@ -1196,12 +1218,55 @@
       }
     });
 
+    document.getElementById("setup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("setup-msg");
+      const btn = document.getElementById("setup-submit-btn");
+      msg.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const res = await fetch("/api/manager/setup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("setup-user").value,
+            password: document.getElementById("setup-pass").value,
+            passkey: document.getElementById("setup-passkey").value,
+          }),
+        });
+        const out = await res.json();
+        msg.hidden = false;
+        if (!res.ok) {
+          msg.style.color = "#b91c1c";
+          msg.textContent = out.error || "Could not complete setup.";
+          return;
+        }
+        document.getElementById("setup-wrap").hidden = true;
+        document.getElementById("login-form").hidden = false;
+        document.getElementById("toggle-forgot-btn").hidden = false;
+        document.getElementById("login-user").value = document.getElementById("setup-user").value.trim() || "sheriff";
+        showLogin("");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Continue";
+      }
+    });
+
     // Check existing manager session on load
     fetch("/api/manager/session")
       .then((r) => r.json())
       .then((s) => {
-        if (s.authenticated) startDashboard();
-        else showLogin("");
+        if (s.authenticated) {
+          startDashboard();
+        } else {
+          showLogin("");
+          if (s.needsSetup) {
+            document.getElementById("login-form").hidden = true;
+            document.getElementById("toggle-forgot-btn").hidden = true;
+            document.getElementById("setup-wrap").hidden = false;
+          }
+        }
       })
       .catch(() => showLogin(""));
 

@@ -303,7 +303,9 @@ export default {
     if (method === "GET") {
       if (path === "/api/manager/session") {
         const user = await getSessionUser(request, env.DB);
-        return jsonResponse(200, { authenticated: Boolean(user), user });
+        const data = await loadState(env.DB);
+        const needsSetup = !data.auth.passHash && !env.MANAGER_PASS;
+        return jsonResponse(200, { authenticated: Boolean(user), user, needsSetup });
       }
       if (path === "/api/menu") {
         const data = await loadState(env.DB);
@@ -371,6 +373,27 @@ export default {
 
     // POST routes
     if (method === "POST") {
+      if (path === "/api/manager/setup") {
+        const data = await loadState(env.DB);
+        if (data.auth.passHash || env.MANAGER_PASS) {
+          return jsonResponse(403, { error: "Manager account is already configured." });
+        }
+        const username = String(body.username || "sheriff").trim() || "sheriff";
+        const password = String(body.password || "");
+        const passkey = String(body.passkey || "").trim();
+        if (password.length < 6) {
+          return jsonResponse(400, { error: "Password must be at least 6 characters." });
+        }
+        if (passkey.length < 4) {
+          return jsonResponse(400, { error: "Pass key must be at least 4 characters." });
+        }
+        data.auth.username = username;
+        data.auth.passHash = await hashSecret(password);
+        data.auth.passkeyHash = await hashSecret(passkey);
+        await saveState(env.DB, data);
+        return jsonResponse(200, { ok: true, message: "Manager account created! You can now sign in." });
+      }
+
       if (path === "/api/manager/login") {
         const ip = getClientIp(request);
         const nowSec = Math.floor(Date.now() / 1000);
