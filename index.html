@@ -261,41 +261,126 @@ section { padding: 68px 5vw; }
 .home-cat-btn:hover { border-color: var(--ink); color: var(--ink); }
 .home-cat-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-.visit-grid {
+.visit-band {
+  background: #23180c;
+  color: #fff8eb;
+  padding: 58px 5vw 48px;
+}
+.visit-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
+  gap: 22px;
+  align-items: stretch;
 }
+.visit-card {
+  border: 1px solid rgba(255, 248, 235, 0.18);
+  border-radius: 12px;
+  padding: 28px 30px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+.visit-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2b200;
+  margin: 0 0 18px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: inherit;
+}
+.contact-item:last-of-type { margin-bottom: 0; }
+.contact-item:hover .contact-val { color: #f2b200; }
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 235, 0.22);
+  background: rgba(255, 248, 235, 0.04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff8eb;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.icon-circle svg { width: 19px; height: 19px; }
+.contact-label {
+  display: block;
+  font-size: 12.5px;
+  color: #cbbda6;
+  margin-bottom: 2px;
+}
+.contact-val {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.15s ease;
+}
+.social-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+.social-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 235, 0.24);
+  background: rgba(255, 248, 235, 0.04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.social-circle:hover {
+  border-color: #f2b200;
+  background: rgba(242, 178, 0, 0.12);
+  color: #f2b200;
+}
+.social-circle svg { width: 18px; height: 18px; }
+.directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.directions-link:hover { color: #f2b200; }
 .map-link {
   display: block;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 28px rgba(35, 24, 12, 0.08);
+  border: 1px solid rgba(255, 248, 235, 0.18);
 }
-.map-img { width: 100%; height: 270px; object-fit: cover; object-position: center 34%; display: block; }
-.ig-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 9px 16px;
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 13.5px;
+.map-img { width: 100%; height: 150px; object-fit: cover; object-position: center 34%; display: block; }
+@media (max-width: 760px) {
+  .visit-cards { grid-template-columns: 1fr; }
+  .visit-card { padding: 22px 20px; }
 }
-.ig-link:hover { border-color: var(--ink); }
-.ig-link svg { width: 18px; height: 18px; }
 
 footer {
-  background: #23180c;
+  background: #1b1208;
+  border-top: 1px solid rgba(255, 248, 235, 0.1);
   color: #e7dcc8;
-  padding: 24px 5vw;
+  padding: 22px 5vw;
   font-size: 13px;
 }
 .footer-inner {
@@ -506,26 +591,73 @@ footer a { color: #f2b200; text-decoration: none; }
     </div>
   </section>
 
-  <!-- Visit Section -->
-  <section id="visit" class="band-white">
-    <div class="container visit-grid">
-      <div>
-        <h2 class="sec-heading">Come hungry</h2>
-        <p style="font-size:17px;font-weight:600;margin:0 0 8px;">Phone: +91 80732 34577</p>
-        <p style="color:var(--soft);margin:0 0 14px;">No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli, Karnataka 562112. Open daily, 11 am to 11 pm.</p>
-        <a class="ig-link" href="https://www.instagram.com/shariffs.biryani?gwpx=MXR0eDJxd3YwYnJtcg==" target="_blank" rel="noopener noreferrer" aria-label="Follow Shariff's Biryani on Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>@shariffs.biryani</span>
-        </a>
-      </div>
-      <div>
-        <a class="map-link" href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer" aria-label="Open Sherif’s Biryani in Google Maps">
-          <img src="map.jpg" alt="Sherif’s Biryani location map — click to open Google Maps" class="map-img" />
-        </a>
+  <!-- Visit / Contact Section -->
+  <section id="visit" class="visit-band">
+    <div class="container">
+      <div class="visit-cards">
+        <div class="visit-card">
+          <div>
+            <h2 class="visit-kicker">Get In Touch</h2>
+            <a class="contact-item" href="tel:+918073234577">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <span>
+                <span class="contact-label">Call us</span>
+                <span class="contact-val">8073234577</span>
+              </span>
+            </a>
+            <a class="contact-item" href="https://wa.me/918073234577" target="_blank" rel="noopener noreferrer">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <span>
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-val">8073234577</span>
+              </span>
+            </a>
+          </div>
+          <div class="social-row">
+            <a class="social-circle" href="https://www.instagram.com/shariffs.biryani?gwpx=MXR0eDJxd3YwYnJtcg==" target="_blank" rel="noopener noreferrer" aria-label="Follow Shariff's Biryani on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <span style="font-size:13px;color:#cbbda6;">@shariffs.biryani</span>
+          </div>
+        </div>
+
+        <div class="visit-card">
+          <div>
+            <h2 class="visit-kicker">Visit Our Kitchen</h2>
+            <div class="contact-item" style="align-items:flex-start;margin-bottom:0;">
+              <span class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <div style="font-size:15.5px;font-weight:600;line-height:1.55;color:#fff8eb;">
+                  No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli, Karnataka 562112
+                </div>
+                <div style="font-size:13px;color:#cbbda6;margin-top:4px;">Open daily, 11 am to 11 pm</div>
+                <a class="directions-link" href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer">
+                  Directions &#8599;
+                </a>
+              </div>
+            </div>
+          </div>
+          <a class="map-link" href="https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6" target="_blank" rel="noopener noreferrer" aria-label="Open Sherif’s Biryani in Google Maps">
+            <img src="map.jpg" alt="Sherif’s Biryani location map — click to open Google Maps" class="map-img" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
