@@ -5,6 +5,7 @@ import math
 import os
 import re
 import secrets
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -15,11 +16,30 @@ from urllib.parse import urlparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, "data.json")
+ENV_FILE = os.path.join(BASE_DIR, ".env")
+DATA_LOCK = threading.Lock()
 
-# Manager credentials (override in Render Environment Variables: MANAGER_USER, MANAGER_PASS, MANAGER_PASSKEY)
+
+def load_dotenv():
+    if not os.path.exists(ENV_FILE):
+        return
+    with open(ENV_FILE, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_dotenv()
+
+# Manager credentials (set in Render Environment Variables or local .env)
 MANAGER_USER = os.environ.get("MANAGER_USER", "sheriff")
-MANAGER_PASS = os.environ.get("MANAGER_PASS", "Sheriff@2026")
-MANAGER_PASSKEY = os.environ.get("MANAGER_PASSKEY", "SHERIFF-KEY-2026")
+MANAGER_PASS = os.environ.get("MANAGER_PASS", "")
+MANAGER_PASSKEY = os.environ.get("MANAGER_PASSKEY", "")
+PUBLIC_STATIC_EXTS = (".html", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".js", ".css", ".ico")
+MAX_JSON_BYTES = 65536
 SESSION_TTL_SEC = 12 * 60 * 60
 SESSIONS = {}  # token -> {"user": str, "expires": float}
 LOGIN_FAILURES = {}  # ip -> {"count": int, "lockedUntil": float}
@@ -141,14 +161,15 @@ DONE_TTL_MS = 10 * 60 * 1000  # 10 minutes
 
 
 def load_data():
-    if not os.path.exists(DATA_FILE):
-        save_data(DEFAULT_DATA)
-        return json.loads(json.dumps(DEFAULT_DATA))
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    if "earnings" not in data:
-        data["earnings"] = list(data.get("orders", []))
-    return data
+    with DATA_LOCK:
+        if not os.path.exists(DATA_FILE):
+            _write_data_unlocked(DEFAULT_DATA)
+            return json.loads(json.dumps(DEFAULT_DATA))
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if "earnings" not in data:
+            data["earnings"] = list(data.get("orders", []))
+        return data
 
 
 def purge_expired_done_orders(data):
@@ -179,9 +200,16 @@ def today_date_str(ts_ms):
     return time.strftime("%Y-%m-%d", time.localtime(ts_ms / 1000.0))
 
 
-def save_data(data):
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
+def _write_data_unlocked(data):
+    tmp_path = DATA_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_path, DATA_FILE)
+
+
+def save_data(data):
+    with DATA_LOCK:
+        _write_data_unlocked(data)
 
 
 def haversine_meters(lat1, lng1, lat2, lng2):
@@ -211,9 +239,18 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=BASE_DIR, **kwargs)
 
     def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         if self.path == "/" or self.path.split("?")[0].endswith(".html"):
             self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+    def get_client_ip(self):
+        xff = self.headers.get("X-Forwarded-For", "").strip()
+        if xff:
+            return xff.split(",")[0].strip()
+        return self.client_address[0]
 
     def send_json(self, code, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -226,6 +263,8 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
 
     def read_json(self):
         length = int(self.headers.get("Content-Length", "0"))
+        if length < 0 or length > MAX_JSON_BYTES:
+            raise ValueError("Payload too large")
         raw = self.rfile.read(length) if length > 0 else b"{}"
         return json.loads(raw.decode("utf-8"))
 
@@ -318,6 +357,11 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
                     return self.send_json(200, o)
             return self.send_json(404, {"error": "Order not found"})
 
+        if path != "/" and not path.lower().endswith(PUBLIC_STATIC_EXTS):
+            return self.send_json(404, {"error": "Not found"})
+        if "/." in path or ".." in path:
+            return self.send_json(404, {"error": "Not found"})
+
         return super().do_GET()
 
     def do_POST(self):
@@ -325,7 +369,7 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
         path = parsed.path
 
         if path == "/api/manager/login":
-            ip = self.client_address[0]
+            ip = self.get_client_ip()
             now = time.time()
             rec = LOGIN_FAILURES.get(ip, {"count": 0, "lockedUntil": 0})
             if rec["lockedUntil"] > now:
@@ -336,6 +380,8 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
                 )
             try:
                 body = self.read_json()
+            except ValueError:
+                return self.send_json(413, {"error": "Request too large"})
             except Exception:
                 return self.send_json(400, {"error": "Invalid JSON"})
 
@@ -347,8 +393,10 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
             valid_user = hmac.compare_digest(user, expected_user)
             if auth.get("passHash"):
                 valid_pwd = verify_secret(pwd, auth["passHash"])
-            else:
+            elif MANAGER_PASS:
                 valid_pwd = hmac.compare_digest(pwd, MANAGER_PASS)
+            else:
+                return self.send_json(503, {"error": "Manager password not configured on server."})
 
             if valid_user and valid_pwd:
                 LOGIN_FAILURES.pop(ip, None)
@@ -429,7 +477,7 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
             return self.send_json(200, {"ok": True, "username": auth["username"]})
 
         if path == "/api/manager/reset-password":
-            ip = self.client_address[0]
+            ip = self.get_client_ip()
             now = time.time()
             rec = LOGIN_FAILURES.get(ip, {"count": 0, "lockedUntil": 0})
             if rec["lockedUntil"] > now:
@@ -437,6 +485,8 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
                 return self.send_json(429, {"error": f"Too many attempts. Try again in {wait_sec}s."})
             try:
                 body = self.read_json()
+            except ValueError:
+                return self.send_json(413, {"error": "Request too large"})
             except Exception:
                 return self.send_json(400, {"error": "Invalid JSON"})
 
@@ -449,8 +499,10 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
             auth = data.setdefault("auth", {})
             if auth.get("passkeyHash"):
                 ok = verify_secret(passkey, auth["passkeyHash"])
-            else:
+            elif MANAGER_PASSKEY:
                 ok = hmac.compare_digest(passkey, MANAGER_PASSKEY)
+            else:
+                return self.send_json(503, {"error": "Manager pass key not configured on server."})
 
             if not ok:
                 rec["count"] += 1
@@ -647,8 +699,13 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
                         o["status"] = body["status"]
                         if body["status"] == "done" and not o.get("doneAt"):
                             o["doneAt"] = int(time.time() * 1000)
-                    if "rating" in body:
-                        o["rating"] = body["rating"]
+                    if "rating" in body and o.get("rating") is None:
+                        try:
+                            rv = int(body["rating"])
+                        except (TypeError, ValueError):
+                            return self.send_json(400, {"error": "Invalid rating"})
+                        if 1 <= rv <= 5:
+                            o["rating"] = rv
                     o["updatedAt"] = int(time.time() * 1000)
                     sync_to_earnings(data, o)
                     save_data(data)

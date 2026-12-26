@@ -977,36 +977,37 @@
         card.className = `kot-card status-${o.status}`;
         const timeStr = new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const itemsHtml = o.items
-          .map((i) => `<div class="kot-row"><span><span class="kot-qty">${i.qty}&times;</span>${i.name}</span><span>&#8377;${i.subtotal}</span></div>`)
+          .map((i) => `<div class="kot-row"><span><span class="kot-qty">${Number(i.qty) || 0}&times;</span>${escapeHtml(i.name)}</span><span>&#8377;${Number(i.subtotal) || 0}</span></div>`)
           .join("");
 
         let actionHtml = "";
+        const safeRating = o.rating ? escapeHtml(String(o.rating)) : "";
         if (o.status === "placed") {
-          actionHtml = `<button type="button" class="btn btn-cook" data-id="${o.id}" data-next="cooking">Start Cooking (Tell Cook)</button>`;
+          actionHtml = `<button type="button" class="btn btn-cook" data-id="${escapeHtml(o.id)}" data-next="cooking">Start Cooking (Tell Cook)</button>`;
         } else if (o.status === "cooking") {
-          actionHtml = `<button type="button" class="btn btn-complete" data-id="${o.id}" data-next="completed">Order Completed (Delivered)</button>`;
+          actionHtml = `<button type="button" class="btn btn-complete" data-id="${escapeHtml(o.id)}" data-next="completed">Order Completed (Delivered)</button>`;
         } else if (o.status === "completed") {
           const tLabel = getTableName(o.table);
           actionHtml = `
-            <div class="kot-note">Delivered &middot; ${escapeHtml(tLabel)} still occupied${o.rating ? " &middot; Rated " + o.rating + "&#9733;" : ""}</div>
-            <button type="button" class="btn btn-free" data-id="${o.id}" data-next="done">Done (Free ${escapeHtml(tLabel)})</button>
+            <div class="kot-note">Delivered &middot; ${escapeHtml(tLabel)} still occupied${safeRating ? " &middot; Rated " + safeRating + "&#9733;" : ""}</div>
+            <button type="button" class="btn btn-free" data-id="${escapeHtml(o.id)}" data-next="done">Done (Free ${escapeHtml(tLabel)})</button>
           `;
         } else {
           const tLabel = getTableName(o.table);
-          actionHtml = `<div class="kot-note">${escapeHtml(tLabel)} Freed &middot; Done${o.rating ? " &middot; Rated " + o.rating + "&#9733;" : ""}</div>`;
+          actionHtml = `<div class="kot-note">${escapeHtml(tLabel)} Freed &middot; Done${safeRating ? " &middot; Rated " + safeRating + "&#9733;" : ""}</div>`;
         }
 
         card.innerHTML = `
           <div class="kot-head">
             <div>
               <div class="kot-table">${escapeHtml(getTableName(o.table))}</div>
-              <div class="kot-meta">${o.id} &middot; ${o.customerName} &middot; ${timeStr}</div>
+              <div class="kot-meta">${escapeHtml(o.id)} &middot; ${escapeHtml(o.customerName)} &middot; ${escapeHtml(timeStr)}</div>
             </div>
-            <span class="status-badge ${o.status}">${o.status}</span>
+            <span class="status-badge ${escapeHtml(o.status)}">${escapeHtml(o.status)}</span>
           </div>
           <div class="kot-items">${itemsHtml}</div>
           <div class="kot-foot">
-            <div class="kot-total"><span>Total</span><span>&#8377;${o.total}</span></div>
+            <div class="kot-total"><span>Total</span><span>&#8377;${Number(o.total) || 0}</span></div>
             ${actionHtml}
           </div>
         `;
@@ -1044,15 +1045,15 @@
       data.orders.forEach((o) => {
         const tr = document.createElement("tr");
         const timeStr = new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        const itemsText = o.items.map((i) => `${i.qty}&times; ${i.name}`).join(", ");
+        const itemsText = o.items.map((i) => `${Number(i.qty) || 0}&times; ${escapeHtml(i.name)}`).join(", ");
         tr.innerHTML = `
-          <td><strong>${o.id}</strong></td>
+          <td><strong>${escapeHtml(o.id)}</strong></td>
           <td>${escapeHtml(getTableName(o.table))}</td>
-          <td>${o.customerName}</td>
-          <td>${timeStr}</td>
+          <td>${escapeHtml(o.customerName)}</td>
+          <td>${escapeHtml(timeStr)}</td>
           <td>${itemsText}</td>
-          <td><span class="status-badge ${o.status}">${o.status}</span></td>
-          <td class="num-col">&#8377;${o.total}</td>
+          <td><span class="status-badge ${escapeHtml(o.status)}">${escapeHtml(o.status)}</span></td>
+          <td class="num-col">&#8377;${Number(o.total) || 0}</td>
         `;
         tbody.appendChild(tr);
       });

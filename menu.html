@@ -289,7 +289,10 @@
       groups.forEach((items, cat) => {
         const sec = document.createElement("section");
         sec.className = "cat-section";
-        sec.innerHTML = `<h2 class="cat-heading">${cat}</h2>`;
+        const heading = document.createElement("h2");
+        heading.className = "cat-heading";
+        heading.textContent = cat;
+        sec.appendChild(heading);
         const grid = document.createElement("div");
         grid.className = "items-grid";
         items.forEach((it) => {

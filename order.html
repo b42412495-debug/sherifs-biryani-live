@@ -905,9 +905,10 @@
         document.getElementById("status-message").textContent = "Our manager has received your order and is passing it to the cook.";
       }
 
+      const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const sumEl = document.getElementById("status-summary");
-      sumEl.innerHTML = order.items.map((i) => `<div class="cart-row"><span>${i.name} &times; ${i.qty}</span><strong>&#8377;${i.subtotal}</strong></div>`).join("") +
-        `<div class="cart-total"><span>Total</span><span>&#8377;${order.total}</span></div>`;
+      sumEl.innerHTML = order.items.map((i) => `<div class="cart-row"><span>${escHtml(i.name)} &times; ${Number(i.qty) || 0}</span><strong>&#8377;${Number(i.subtotal) || 0}</strong></div>`).join("") +
+        `<div class="cart-total"><span>Total</span><span>&#8377;${Number(order.total) || 0}</span></div>`;
     }
 
     function startPolling() {
