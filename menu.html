@@ -296,20 +296,12 @@
         const grid = document.createElement("div");
         grid.className = "items-grid";
         items.forEach((it) => {
-          const isOos = it.inStock === false;
           const card = document.createElement("div");
           card.className = "item-card";
-          if (isOos) card.style.opacity = "0.58";
           const info = document.createElement("div");
           const nm = document.createElement("div");
           nm.className = "item-name";
           nm.textContent = it.name;
-          if (isOos) {
-            const oos = document.createElement("span");
-            oos.textContent = "Out of Stock";
-            oos.style.cssText = "margin-left:8px;font-size:11px;font-weight:700;color:#b91c1c;background:#fee2e2;padding:2px 7px;border-radius:999px;";
-            nm.appendChild(oos);
-          }
           const ds = document.createElement("div");
           ds.className = "item-desc";
           ds.textContent = it.desc || "";
