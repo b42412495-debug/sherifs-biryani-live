@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Sherif’s Biryani — Table Order</title>
+  <title>Sheriff’s Biryani — Table Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
   <style>
@@ -376,7 +376,7 @@
 <body>
   <header>
     <div class="brand-row">
-      <a href="index.html" class="logo">Sherif’s Biryani</a>
+      <a href="index.html" class="logo">Sheriff’s Biryani</a>
       <span class="table-pill" id="table-pill">Table 1</span>
     </div>
   </header>
@@ -385,7 +385,7 @@
     <!-- Table Number Selection Screen (QR scan required) -->
     <section class="state-card" id="table-select-view" hidden>
       <h1>Scan Your Table QR Code</h1>
-      <p class="sub">Ordering is available only by scanning the QR code placed on your table at <strong>Sherif’s Biryani</strong>.</p>
+      <p class="sub">Ordering is available only by scanning the QR code placed on your table at <strong>Sheriff’s Biryani</strong>.</p>
       <p style="font-size:13.5px;color:var(--soft);margin:0 0 14px;">Seated at a table? Pick your table number if you scanned without a table code:</p>
       <div class="table-grid" id="table-grid"></div>
       <div class="actions-row">
@@ -408,7 +408,7 @@
     <section class="state-card" id="outside-view" hidden>
       <h1>Visit Sheriffs biryani to order</h1>
       <p class="sub" id="outside-reason">
-        Table QR ordering is available only inside Sherif’s Biryani restaurant to prevent fake orders.
+        Table QR ordering is available only inside Sheriff’s Biryani restaurant to prevent fake orders.
       </p>
       <p><strong>No 9, Kanakapura Main Rd, opp. Dhanush lodge, Harohalli, Karnataka 562112</strong></p>
       <div class="actions-row">
@@ -465,7 +465,7 @@
     <!-- Google Maps Rating Screen (after Order Completed) -->
     <section class="state-card" id="rating-view" hidden>
       <h1>Thank You! Order Completed</h1>
-      <p class="sub">We hope you loved your meal at <strong>Sherif’s Biryani</strong>. Tap a star to rate us on Google Maps!</p>
+      <p class="sub">We hope you loved your meal at <strong>Sheriff’s Biryani</strong>. Tap a star to rate us on Google Maps!</p>
       <div class="stars" id="stars">
         <button type="button" class="star-btn" data-star="1" aria-label="1 star">&#9733;</button>
         <button type="button" class="star-btn" data-star="2" aria-label="2 stars">&#9733;</button>
@@ -661,11 +661,11 @@
         isInside = false;
         dot.classList.add("warn");
         text.textContent = "Location unavailable";
-        showOutside("Please enable location services inside Sherif’s Biryani to order.");
+        showOutside("Please enable location services inside Sheriff’s Biryani to order.");
         return Promise.resolve(false);
       }
 
-      text.textContent = "Verifying you are inside Sherif’s Biryani...";
+      text.textContent = "Verifying you are inside Sheriff’s Biryani...";
       return new Promise((resolve) => {
         navigator.geolocation.getCurrentPosition(
           (pos) => {
@@ -674,7 +674,7 @@
             if (dist <= config.radiusMeters) {
               isInside = true;
               dot.classList.remove("warn");
-              text.textContent = "Verified inside Sherif’s Biryani (" + Math.round(dist) + "m)";
+              text.textContent = "Verified inside Sheriff’s Biryani (" + Math.round(dist) + "m)";
               outsideView.hidden = true;
               if (!activeOrderId) menuView.hidden = false;
               resolve(true);

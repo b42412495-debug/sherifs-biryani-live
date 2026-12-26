@@ -60,7 +60,7 @@ def verify_secret(secret_val, stored_hash):
 
 DEFAULT_DATA = {
     "config": {
-        "restaurantName": "Sherif’s Biryani",
+        "restaurantName": "Sheriff’s Biryani",
         # Harohalli, Kanakapura Main Rd, Karnataka 562112 (editable in Manager Settings)
         "lat": 12.6815,
         "lng": 77.4690,
@@ -777,5 +777,5 @@ if __name__ == "__main__":
     load_data()
     port = int(os.environ.get("PORT", 8770))
     server = ThreadingHTTPServer(("0.0.0.0", port), BiryaniHandler)
-    print(f"Sherif's Biryani QR Server running on http://localhost:{port}")
+    print(f"Sheriff's Biryani QR Server running on http://localhost:{port}")
     server.serve_forever()
