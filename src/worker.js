@@ -32,7 +32,7 @@ const DEFAULT_MENU = [
   { id: "cold-coffee-classic", category: "Coffee & Tea", name: "Cold Coffee Classic", desc: "Chilled blended iced coffee", price: 90, tag: "Coffee" },
   { id: "masala-chai", category: "Coffee & Tea", name: "Masala Chai", desc: "Spiced Indian milk tea", price: 20, tag: "Tea" },
   { id: "green-lemon-tea", category: "Coffee & Tea", name: "Green Tea / Lemon Tea", desc: "Refreshing brewed green or lemon tea", price: 30, tag: "Tea" },
-  { id: "hot-mocha", category: "Coffee & Tea", name: "Hot Mocha", desc: "Chocolate-infused hot coffee", price: 30, tag: "Tea" },
+  { id: "hot-mocha", category: "Coffee & Tea", name: "Hot Mocha", desc: "Chocolate-infused hot coffee", price: 30, tag: "Coffee" },
   { id: "cold-coffee-shake", category: "Shakes", name: "Cold Coffee Shake", desc: "Creamy cold coffee shake", price: 60, tag: "Shakes" },
   { id: "chocolate-shake", category: "Shakes", name: "Chocolate Shake", desc: "Thick chocolate milkshake", price: 70, tag: "Shakes" },
   { id: "oreo-shake", category: "Shakes", name: "Oreo Shake", desc: "Crushed Oreo cookies & cream shake", price: 70, tag: "Shakes" },
@@ -208,6 +208,10 @@ async function loadState(db) {
     if (m.tag === "Biryani's") { m.tag = "Biryanis"; migrated = true; }
     if (m.id === "chicken-biryani" && m.desc === "Authentic slow-cooked dum chicken biryani") {
       m.desc = "Tender chicken pieces cooked on dum with aromatic basmati rice";
+      migrated = true;
+    }
+    if (m.id === "hot-mocha" && m.tag === "Tea") {
+      m.tag = "Coffee";
       migrated = true;
     }
   }

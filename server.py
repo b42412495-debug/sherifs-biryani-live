@@ -94,7 +94,7 @@ DEFAULT_DATA = {
         {"id": "cold-coffee-classic", "category": "Coffee & Tea", "name": "Cold Coffee Classic", "desc": "Chilled blended iced coffee", "price": 90, "tag": "Coffee"},
         {"id": "masala-chai", "category": "Coffee & Tea", "name": "Masala Chai", "desc": "Spiced Indian milk tea", "price": 20, "tag": "Tea"},
         {"id": "green-lemon-tea", "category": "Coffee & Tea", "name": "Green Tea / Lemon Tea", "desc": "Refreshing brewed green or lemon tea", "price": 30, "tag": "Tea"},
-        {"id": "hot-mocha", "category": "Coffee & Tea", "name": "Hot Mocha", "desc": "Chocolate-infused hot coffee", "price": 30, "tag": "Tea"},
+        {"id": "hot-mocha", "category": "Coffee & Tea", "name": "Hot Mocha", "desc": "Chocolate-infused hot coffee", "price": 30, "tag": "Coffee"},
         # COLD COFFEE & SHAKES
         {"id": "cold-coffee-shake", "category": "Shakes", "name": "Cold Coffee Shake", "desc": "Creamy cold coffee shake", "price": 60, "tag": "Shakes"},
         {"id": "chocolate-shake", "category": "Shakes", "name": "Chocolate Shake", "desc": "Thick chocolate milkshake", "price": 70, "tag": "Shakes"},
