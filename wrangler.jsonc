@@ -20,7 +20,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "sherifs_biryani"
+      "database_name": "sherifs_biryani",
+      "database_id": "b68010d0-8ca5-46e1-9325-8c615cf656a1"
     }
   ]
 }
