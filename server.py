@@ -326,21 +326,27 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
             if not self.require_manager():
                 return
             data = load_data()
-            today_str = time.strftime("%Y-%m-%d", time.localtime())
+            now_lt = time.localtime()
+            base_epoch = time.mktime((now_lt.tm_year, now_lt.tm_mon, now_lt.tm_mday, 0, 0, 0, 0, 0, -1))
+            if now_lt.tm_hour < 15:
+                base_epoch -= 86400
+            shift_start_ms = int((base_epoch + 15 * 3600) * 1000)
+            shift_end_ms = int((base_epoch + 29 * 3600) * 1000)
+            date_label = time.strftime("%Y-%m-%d", time.localtime(base_epoch)) + " (3:00 PM – 5:00 AM)"
             # Merge any orders not yet in earnings ledger
             for o in data.get("orders", []):
                 sync_to_earnings(data, o)
             today_orders = [
                 o
                 for o in data.get("earnings", [])
-                if today_date_str(o.get("createdAt", 0)) == today_str
+                if shift_start_ms <= o.get("createdAt", 0) < shift_end_ms
             ]
             today_orders.sort(key=lambda o: o.get("createdAt", 0), reverse=True)
             total_amount = sum(o.get("total", 0) for o in today_orders)
             return self.send_json(
                 200,
                 {
-                    "date": today_str,
+                    "date": date_label,
                     "totalAmount": total_amount,
                     "orderCount": len(today_orders),
                     "orders": today_orders,

@@ -267,9 +267,15 @@ function purgeExpiredDoneOrders(data) {
   return data.orders.length !== before;
 }
 
-function todayDateStr(tsMs) {
-  const d = new Date(tsMs + 5.5 * 3600 * 1000);
-  return d.toISOString().slice(0, 10);
+function getShiftWindow(nowMs = Date.now()) {
+  const IST_OFFSET_MS = 5.5 * 3600 * 1000;
+  const ist = new Date(nowMs + IST_OFFSET_MS);
+  const dayStartIstMs = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+  const baseDayIstMs = ist.getUTCHours() >= 15 ? dayStartIstMs : dayStartIstMs - 24 * 3600 * 1000;
+  const shiftStartMs = baseDayIstMs + 15 * 3600 * 1000 - IST_OFFSET_MS;
+  const shiftEndMs = baseDayIstMs + 29 * 3600 * 1000 - IST_OFFSET_MS;
+  const dateLabel = new Date(baseDayIstMs).toISOString().slice(0, 10) + " (3:00 PM – 5:00 AM)";
+  return { shiftStartMs, shiftEndMs, dateLabel };
 }
 
 function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -362,13 +368,16 @@ export default {
         }
         const data = await loadState(env.DB);
         for (const o of data.orders) syncToEarnings(data, o);
-        const today = todayDateStr(Date.now());
+        const { shiftStartMs, shiftEndMs, dateLabel } = getShiftWindow(Date.now());
         const todayOrders = data.earnings
-          .filter((o) => todayDateStr(o.createdAt || 0) === today)
+          .filter((o) => {
+            const ts = o.createdAt || 0;
+            return ts >= shiftStartMs && ts < shiftEndMs;
+          })
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         const totalAmount = todayOrders.reduce((s, o) => s + (o.total || 0), 0);
         return jsonResponse(200, {
-          date: today,
+          date: dateLabel,
           totalAmount,
           orderCount: todayOrders.length,
           orders: todayOrders,
