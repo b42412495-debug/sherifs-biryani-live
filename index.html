@@ -282,6 +282,59 @@ section { padding: 68px 5vw; }
   margin: 0;
   max-width: 640px;
 }
+
+.ambience-sec {
+  padding: 58px 0 64px;
+  overflow: hidden;
+}
+.ambience-head {
+  text-align: center;
+  margin-bottom: 28px;
+  padding: 0 5vw;
+}
+.ambience-head .sec-heading {
+  margin-bottom: 4px;
+}
+.ambience-reel-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.ambience-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: ambienceReel 52s linear infinite;
+  will-change: transform;
+}
+.ambience-reel-wrap:hover .ambience-track {
+  animation-play-state: paused;
+}
+.ambience-frame {
+  flex: 0 0 auto;
+  width: 320px;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgba(35, 24, 12, 0.08);
+  background: #1b1208;
+}
+.ambience-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@keyframes ambienceReel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (max-width: 700px) {
+  .ambience-frame { width: 240px; height: 170px; }
+}
 .home-cats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 14px 0 6px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
 .home-cats::-webkit-scrollbar { display: none; }
 .home-cat-btn { flex: 0 0 auto; white-space: nowrap; background: #fff; color: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: 600 13px/1 inherit; cursor: pointer; transition: all 0.15s ease; }
@@ -625,6 +678,30 @@ footer a { color: #f2b200; text-decoration: none; }
         <a href="https://wa.me/918073234577?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20party%20%26%20catering%20orders." target="_blank" rel="noopener noreferrer" class="btn-amber" style="padding:12px 24px;font-size:14.5px;white-space:nowrap;">Contact Us &rarr;</a>
       </div>
     </div>
+  </section>
+
+  <!-- Our Ambience Film Reel Section -->
+  <section id="ambience" class="ambience-sec">
+    <div class="ambience-head">
+      <div class="section-kicker" style="margin-bottom:6px;">Dine-In &amp; Garden Seating</div>
+      <h2 class="sec-heading">Our Ambience</h2>
+    </div>
+    <div class="ambience-reel-wrap">
+      <div class="ambience-track" id="ambience-track"></div>
+    </div>
+    <script>
+      (function () {
+        var track = document.getElementById("ambience-track");
+        if (!track) return;
+        var html = "";
+        for (var pass = 0; pass < 2; pass++) {
+          for (var i = 1; i <= 14; i++) {
+            html += '<div class="ambience-frame"><img src="ambience-' + i + '.jpg" alt="Shariff\'s Biryani / Meridian Cafe ambience ' + i + '" loading="eager" decoding="async" /></div>';
+          }
+        }
+        track.innerHTML = html;
+      })();
+    </script>
   </section>
 
   <!-- Visit / Contact Section -->
