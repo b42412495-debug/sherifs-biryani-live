@@ -14,8 +14,8 @@ const DEFAULT_CONFIG = {
 };
 
 const DEFAULT_MENU = [
-  { id: "biryani-rice", category: "Biryanis", name: "Biryani Rice", desc: "Fragrant saffron basmati dum rice", price: 80, tag: "Biryanis" },
-  { id: "chicken-biryani", category: "Biryanis", name: "Chicken Biryani", desc: "Tender chicken pieces cooked on dum with aromatic basmati rice", price: 129, tag: "Bestseller" },
+  { id: "biryani-rice", category: "Biryanis", name: "Biryani Rice", desc: "Fragrant saffron dum rice", price: 80, tag: "Biryanis" },
+  { id: "chicken-biryani", category: "Biryanis", name: "Chicken Biryani", desc: "Tender chicken pieces cooked on dum with aromatic rice", price: 129, tag: "Bestseller" },
   { id: "mutton-biryani", category: "Biryanis", name: "Mutton Biryani", desc: "Tender mutton layered with saffron rice", price: 280, tag: "Chef's Pick" },
   { id: "rumali-roti", category: "Indian Breads", name: "Rumali Roti", desc: "Soft thin hand-tossed rumali roti", price: 20, tag: "Indian Breads" },
   { id: "kerala-paratha", category: "Indian Breads", name: "Kerala Paratha", desc: "Flaky layered Malabar paratha", price: 30, tag: "Indian Breads" },
@@ -204,8 +204,12 @@ async function loadState(db) {
   for (const m of data.menu) {
     if (m.category === "Biryani's") { m.category = "Biryanis"; migrated = true; }
     if (m.tag === "Biryani's") { m.tag = "Biryanis"; migrated = true; }
-    if (m.id === "chicken-biryani" && m.desc === "Authentic slow-cooked dum chicken biryani") {
-      m.desc = "Tender chicken pieces cooked on dum with aromatic basmati rice";
+    if (m.id === "biryani-rice" && m.desc === "Fragrant saffron basmati dum rice") {
+      m.desc = "Fragrant saffron dum rice";
+      migrated = true;
+    }
+    if (m.id === "chicken-biryani" && (m.desc === "Authentic slow-cooked dum chicken biryani" || m.desc === "Tender chicken pieces cooked on dum with aromatic basmati rice")) {
+      m.desc = "Tender chicken pieces cooked on dum with aromatic rice";
       migrated = true;
     }
     if (m.id === "hot-mocha" && m.tag === "Tea") {

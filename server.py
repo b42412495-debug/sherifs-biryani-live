@@ -72,8 +72,8 @@ DEFAULT_DATA = {
     },
     "menu": [
         # BIRYANIS
-        {"id": "biryani-rice", "category": "Biryanis", "name": "Biryani Rice", "desc": "Fragrant saffron basmati dum rice", "price": 80, "tag": "Biryanis"},
-        {"id": "chicken-biryani", "category": "Biryanis", "name": "Chicken Biryani", "desc": "Tender chicken pieces cooked on dum with aromatic basmati rice", "price": 129, "tag": "Bestseller"},
+        {"id": "biryani-rice", "category": "Biryanis", "name": "Biryani Rice", "desc": "Fragrant saffron dum rice", "price": 80, "tag": "Biryanis"},
+        {"id": "chicken-biryani", "category": "Biryanis", "name": "Chicken Biryani", "desc": "Tender chicken pieces cooked on dum with aromatic rice", "price": 129, "tag": "Bestseller"},
         {"id": "mutton-biryani", "category": "Biryanis", "name": "Mutton Biryani", "desc": "Tender mutton layered with saffron rice", "price": 280, "tag": "Chef's Pick"},
         # INDIAN BREAD'S
         {"id": "rumali-roti", "category": "Indian Breads", "name": "Rumali Roti", "desc": "Soft thin hand-tossed rumali roti", "price": 20, "tag": "Indian Breads"},
