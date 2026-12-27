@@ -566,7 +566,7 @@
     let selectedCategory = "All";
     let searchQuery = "";
     let occupiedTables = new Set();
-    let config = { geofenceEnabled: false, lat: 12.6815, lng: 77.4690, radiusMeters: 150, mapsUrl: "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6", tableCount: 10, tableNames: {} };
+    let config = { geofenceEnabled: true, lat: 12.6815, lng: 77.4690, radiusMeters: 150, mapsUrl: "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6", tableCount: 10, tableNames: {} };
     function getTableName(t) {
       const key = String(t);
       return (config.tableNames && config.tableNames[key]) || ("Table " + key);

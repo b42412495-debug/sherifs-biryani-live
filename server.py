@@ -65,7 +65,7 @@ DEFAULT_DATA = {
         "lat": 12.6815,
         "lng": 77.4690,
         "radiusMeters": 150,
-        "geofenceEnabled": False,
+        "geofenceEnabled": True,
         "mapsUrl": "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6",
         "tableCount": 10,
         "tableNames": {},

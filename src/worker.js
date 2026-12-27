@@ -7,7 +7,8 @@ const DEFAULT_CONFIG = {
   lat: 12.6815,
   lng: 77.469,
   radiusMeters: 150,
-  geofenceEnabled: false,
+  geofenceEnabled: true,
+  geofenceDefaultActivated: true,
   mapsUrl: "https://maps.app.goo.gl/N5HTbVsyDXgn3hRh6",
   tableCount: 10,
   tableNames: {},
@@ -201,6 +202,11 @@ async function loadState(db) {
   if (!data.earnings) data.earnings = [...data.orders];
   if (!data.auth) data.auth = {};
   let migrated = false;
+  if (!data.config.geofenceDefaultActivated) {
+    data.config.geofenceEnabled = true;
+    data.config.geofenceDefaultActivated = true;
+    migrated = true;
+  }
   for (const m of data.menu) {
     if (m.category === "Biryani's") { m.category = "Biryanis"; migrated = true; }
     if (m.tag === "Biryani's") { m.tag = "Biryanis"; migrated = true; }
