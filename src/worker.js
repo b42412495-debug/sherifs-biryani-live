@@ -3,7 +3,7 @@ const DONE_TTL_MS = 10 * 60 * 1000;
 const MAX_JSON_BYTES = 65536;
 
 const DEFAULT_CONFIG = {
-  restaurantName: "Sheriff’s Biryani",
+  restaurantName: "Shariff's Biryani / Meridian Cafe",
   lat: 12.6815,
   lng: 77.469,
   radiusMeters: 150,
