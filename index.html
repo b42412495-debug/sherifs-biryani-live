@@ -231,7 +231,8 @@ section { padding: 68px 5vw; }
   gap: 44px;
   align-items: center;
 }
-.pillars { display: grid; gap: 18px; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 780px) { .pillars { grid-template-columns: 1fr; gap: 16px; } }
 .pillar {
   background: transparent;
   border: none;
@@ -631,6 +632,17 @@ footer a { color: #f2b200; text-decoration: none; }
             <div class="sig-desc">Fragrant saffron dum rice</div>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft Pillars Section -->
+  <section id="craft" class="band-white">
+    <div class="container">
+      <div class="pillars">
+        <div class="pillar"><strong>Hand-Layered Dum</strong><span>Marinated cuts, saffron milk, and crispy birista sealed under dough.</span></div>
+        <div class="pillar"><strong>24-Month Aged Rice</strong><span>Fluffy, long-grain rice that stays separate and fragrant in every bite.</span></div>
+        <div class="pillar"><strong>Freshly Ground Spices</strong><span>Whole green cardamom, star anise, and cloves, freshly ground in-house with Kashmiri saffron.</span></div>
       </div>
     </div>
   </section>
