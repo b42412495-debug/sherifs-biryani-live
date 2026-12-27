@@ -257,6 +257,33 @@ section { padding: 68px 5vw; }
 .menu-list b { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; }
 .menu-list small { display: block; color: var(--soft); font-size: 13px; }
 .menu-list .p { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu-split {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: start;
+}
+.catering-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 26px;
+}
+.catering-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+.catering-card p {
+  color: var(--soft);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+@media (max-width: 860px) {
+  .menu-split { grid-template-columns: 1fr; gap: 28px; }
+}
 .home-cats { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 14px 0 6px; padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none; }
 .home-cats::-webkit-scrollbar { display: none; }
 .home-cat-btn { flex: 0 0 auto; white-space: nowrap; background: #fff; color: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: 600 13px/1 inherit; cursor: pointer; transition: all 0.15s ease; }
@@ -577,14 +604,24 @@ footer a { color: #f2b200; text-decoration: none; }
   <section id="menu">
     <div class="container">
       <h2 class="sec-heading">Our menu</h2>
-      <div class="home-cats" id="home-menu-cats"></div>
-      <ul class="menu-list" id="home-menu-list">
-        <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div></li>
-        <li><div><b>Chicken Biryani</b><small>Tender chicken pieces cooked on dum with aromatic basmati rice</small></div></li>
-        <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div></li>
-      </ul>
-      <p style="color:var(--soft);font-size:13.5px;margin-bottom:16px;">Plus Indian Breads, Gravies, Shawarma, Coffee, Shakes, Mocktails, Snacks, Pizza, Pasta &amp; Desserts. Scan your table QR inside the restaurant to order.</p>
-      <a href="menu.html" class="btn-amber" style="padding:11px 22px;font-size:14px;">See Full Menu &rarr;</a>
+      <div class="menu-split">
+        <div style="min-width:0;">
+          <div class="home-cats" id="home-menu-cats"></div>
+          <ul class="menu-list" id="home-menu-list">
+            <li><div><b>Biryani Rice</b><small>Fragrant saffron basmati dum rice</small></div></li>
+            <li><div><b>Chicken Biryani</b><small>Tender chicken pieces cooked on dum with aromatic basmati rice</small></div></li>
+            <li><div><b>Mutton Biryani</b><small>Tender mutton layered with saffron rice</small></div></li>
+          </ul>
+          <p style="color:var(--soft);font-size:13.5px;margin-bottom:16px;">Plus Indian Breads, Gravies, Shawarma, Coffee, Shakes, Mocktails, Snacks, Pizza, Pasta &amp; Desserts. Scan your table QR inside the restaurant to order.</p>
+          <a href="menu.html" class="btn-amber" style="padding:11px 22px;font-size:14px;">See Full Menu &rarr;</a>
+        </div>
+        <aside class="catering-card">
+          <div class="section-kicker" style="margin-bottom:8px;">Bulk &amp; Events</div>
+          <h3>Contact Us for Your Parties And Catering</h3>
+          <p>Hosting a wedding, family gathering, or office celebration? We prepare fresh wood-fired biryani handis and custom catering orders to match your guest count.</p>
+          <a href="#visit" class="btn-amber" style="padding:11px 22px;font-size:14px;">Contact Us &rarr;</a>
+        </aside>
+      </div>
     </div>
   </section>
 
