@@ -361,7 +361,7 @@ class BiryaniHandler(SimpleHTTPRequestHandler):
                     return self.send_json(200, o)
             return self.send_json(404, {"error": "Order not found"})
 
-        if path != "/" and not path.lower().endswith(PUBLIC_STATIC_EXTS):
+        if path not in ("/", "/sitemap.xml", "/robots.txt") and not path.lower().endswith(PUBLIC_STATIC_EXTS):
             return self.send_json(404, {"error": "Not found"})
         if "/." in path or ".." in path:
             return self.send_json(404, {"error": "Not found"})

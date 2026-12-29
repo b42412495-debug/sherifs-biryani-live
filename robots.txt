@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /manager
+Disallow: /manager.html
+Disallow: /api/
+
+Sitemap: https://www.shariffsbiryani.com/sitemap.xml
